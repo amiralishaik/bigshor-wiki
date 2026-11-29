@@ -60,6 +60,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  var closeButton = sidebar.querySelector('.wiki-close-menu');
+  if (closeButton) closeButton.addEventListener('click', function () { setOpen(false, true); });
   sidebar.inert = mobile.matches;
   sidebar.setAttribute('aria-hidden', String(mobile.matches));
   button.addEventListener('click', function () {
