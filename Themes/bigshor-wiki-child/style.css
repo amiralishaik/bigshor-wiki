@@ -5,7 +5,7 @@ Description: Premium BIGSHOR brand layer for the BIGSHOR Wiki parent theme.
 Author: BIGSHOR
 Author URI: https://bigshor.com/
 Template: bigshor-wiki-parent
-Version: 23.6.0
+Version: 23.9.1
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: bigshor-wiki-child
@@ -931,3 +931,32 @@ a{color:var(--mw-blue)}a:visited{color:#0b0080}
 
 /* Phase 68: child layer inherits responsive image sizing and account portal components. */
 .bsw-account-portal{container-type:inline-size}.bsw-account-portal a{text-underline-offset:3px}
+
+body.single-wiki_article .wiki-reading-lead { max-width: 74ch; font-size: 1.1em; line-height: 1.65; }
+.wiki-reading-actions { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; padding: 10px 0; margin-bottom: 16px; border-block: 1px solid #c8ccd1; }
+.wiki-reading-actions [aria-current] { font-weight: bold; text-decoration: underline; }
+.wiki-reading-actions details { position: relative; }
+.wiki-reading-actions summary, #wiki-page-info summary, #wiki-correction summary { cursor: pointer; }
+.wiki-tools-list { display: grid; gap: 8px; padding: 12px; background: #fff; border: 1px solid #a2a9b1; }
+.wiki-updated { font-size: .87rem; color: #54595d; }
+.wiki-reading-body p { max-width: 76ch; }
+html[data-mw-content-width="wide"] .wiki-reading-body p { max-width: none; }
+.wiki-table-scroll { max-width: 100%; overflow-x: auto; }
+.wiki-reading-body h2 .bsw45-section-anchor, .wiki-reading-body h3 .bsw45-section-anchor { opacity: 0; }
+.wiki-reading-body :is(h2,h3):is(:hover,:focus-within) .bsw45-section-anchor { opacity: 1; }
+#main-content :is(#wiki-page-info,#wiki-correction) { margin-block: 16px; }
+@media(max-width:650px){ .wiki-reading-body .wiki-infobox { float: none; max-width: 100%; } .wiki-reading-actions > a,.wiki-reading-actions summary { padding-block: 10px; } }
+@media print { .wiki-reading-actions,#wiki-page-info,#wiki-correction,.wiki-reader-topics,.breadcrumbs,.bsw45-toc,.bsw45-section-anchor,.bsw-related-section { display:none!important; } .wiki-table-scroll { overflow:visible; } }
+.wiki-geo-panel { float:right; clear:right; width:min(35%,260px); box-sizing:border-box; background:#f8f9fa; color:#202122; border:1px solid #a2a9b1; padding:10px; margin:0 0 16px 22px; }
+.wiki-geo-panel figcaption,.wiki-state-facts { font:14px/1.5 Arial,sans-serif; }
+.wiki-location-map { position:relative; }
+.wiki-location-map img { width:100%; height:auto; display:block; }
+.wiki-location-map span { position:absolute; width:10px; height:10px; border:2px solid white; border-radius:50%; background:#a4332d; box-shadow:0 0 0 1px #71352f; transform:translate(-50%,-50%); }
+.wiki-state-facts dd { margin:0 0 8px; }
+.wiki-state-facts dt { font-weight:600; }
+@media(max-width:650px){.wiki-geo-panel { float:none; width:min(100%,300px); margin:12px auto; }}
+.wiki-exchange-facts dt { font-weight: 600; }
+.wiki-exchange-facts dd { margin: 0 0 .45em; }
+.wiki-reading-body::after { content: ""; display: table; clear: both; }
+.wiki-table-scroll:focus-visible { outline:2px solid #315581; outline-offset:2px; }
+@media print { .wiki-reading-body a { color:inherit; } .wiki-geo-panel { break-inside:avoid; } .wiki-reading-body th { background:#f3f4f5; } }

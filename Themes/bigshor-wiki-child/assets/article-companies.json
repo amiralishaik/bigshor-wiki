@@ -1,0 +1,344 @@
+{
+  "tata-capital": [
+    "Tata Capital Limited",
+    "TATACAP",
+    "INE976I01016",
+    "13-OCT-2025"
+  ],
+  "delhivery": [
+    "Delhivery Limited",
+    "DELHIVERY",
+    "INE148O01028",
+    "24-MAY-2022"
+  ],
+  "urban-company": [
+    "Urban Company Limited",
+    "URBANCO",
+    "INE0CAZ01013",
+    "17-SEP-2025"
+  ],
+  "state-bank-of-india": [
+    "State Bank of India",
+    "SBIN",
+    "INE062A01020",
+    "01-MAR-1995"
+  ],
+  "hdfc-bank": [
+    "HDFC Bank Limited",
+    "HDFCBANK",
+    "INE040A01034",
+    "08-NOV-1995"
+  ],
+  "icici-bank": [
+    "ICICI Bank Limited",
+    "ICICIBANK",
+    "INE090A01021",
+    "17-SEP-1997"
+  ],
+  "axis-bank": [
+    "Axis Bank Limited",
+    "AXISBANK",
+    "INE238A01034",
+    "16-NOV-1998"
+  ],
+  "kotak-mahindra-bank": [
+    "Kotak Mahindra Bank Limited",
+    "KOTAKBANK",
+    "INE237A01036",
+    "20-DEC-1995"
+  ],
+  "life-insurance-corporation-of-india": [
+    "Life Insurance Corporation Of India",
+    "LICI",
+    "INE0J1Y01017",
+    "17-MAY-2022"
+  ],
+  "oil-and-natural-gas-corporation": [
+    "Oil & Natural Gas Corporation Limited",
+    "ONGC",
+    "INE213A01029",
+    "19-JUL-1995"
+  ],
+  "indian-oil-corporation": [
+    "Indian Oil Corporation Limited",
+    "IOC",
+    "INE242A01010",
+    "24-JUL-1996"
+  ],
+  "ntpc-limited": [
+    "NTPC Limited",
+    "NTPC",
+    "INE733E01010",
+    "05-NOV-2004"
+  ],
+  "coal-india": [
+    "Coal India Limited",
+    "COALINDIA",
+    "INE522F01014",
+    "04-NOV-2010"
+  ],
+  "gail-india": [
+    "GAIL (India) Limited",
+    "GAIL",
+    "INE129A01019",
+    "02-APR-1997"
+  ],
+  "bharat-petroleum": [
+    "Bharat Petroleum Corporation Limited",
+    "BPCL",
+    "INE029A01011",
+    "13-SEP-1995"
+  ],
+  "hindustan-petroleum": [
+    "Hindustan Petroleum Corporation Limited",
+    "HINDPETRO",
+    "INE094A01015",
+    "17-JUN-1998"
+  ],
+  "power-grid-corporation-of-india": [
+    "Power Grid Corporation of India Limited",
+    "POWERGRID",
+    "INE752E01010",
+    "05-OCT-2007"
+  ],
+  "hindustan-aeronautics-limited": [
+    "Hindustan Aeronautics Limited",
+    "HAL",
+    "INE066F01020",
+    "28-MAR-2018"
+  ],
+  "bharat-heavy-electricals-limited": [
+    "Bharat Heavy Electricals Limited",
+    "BHEL",
+    "INE257A01026",
+    "11-NOV-2003"
+  ],
+  "steel-authority-of-india": [
+    "Steel Authority of India Limited",
+    "SAIL",
+    "INE114A01011",
+    "06-JUL-1995"
+  ],
+  "punjab-national-bank": [
+    "Punjab National Bank",
+    "PNB",
+    "INE160A01022",
+    "24-APR-2002"
+  ],
+  "canara-bank": [
+    "Canara Bank",
+    "CANBK",
+    "INE476A01022",
+    "23-DEC-2002"
+  ],
+  "swiggy": [
+    "Swiggy Limited",
+    "SWIGGY",
+    "INE00H001014",
+    "13-NOV-2024"
+  ],
+  "meesho": [
+    "Meesho Limited",
+    "MEESHO",
+    "INE0VDM01015",
+    "10-DEC-2025"
+  ],
+  "ather-energy": [
+    "Ather Energy Limited",
+    "ATHERENERG",
+    "INE0LEZ01016",
+    "06-MAY-2025"
+  ],
+  "ola-electric": [
+    "Ola Electric Mobility Limited",
+    "OLAELEC",
+    "INE0LXG01040",
+    "09-AUG-2024"
+  ],
+  "blackbuck": [
+    "BLACKBUCK LIMITED",
+    "BLACKBUCK",
+    "INE0UIZ01018",
+    "22-NOV-2024"
+  ],
+  "infosys": [
+    "Infosys Limited",
+    "INFY",
+    "INE009A01021",
+    "08-FEB-1995"
+  ],
+  "wipro": [
+    "Wipro Limited",
+    "WIPRO",
+    "INE075A01022",
+    "08-NOV-1995"
+  ],
+  "biocon": [
+    "Biocon Limited",
+    "BIOCON",
+    "INE376G01013",
+    "07-APR-2004"
+  ],
+  "tata-consultancy-services": [
+    "Tata Consultancy Services Limited",
+    "TCS",
+    "INE467B01029",
+    "25-AUG-2004"
+  ],
+  "hcltech": [
+    "HCL Technologies Limited",
+    "HCLTECH",
+    "INE860A01027",
+    "06-JAN-2000"
+  ],
+  "tech-mahindra": [
+    "Tech Mahindra Limited",
+    "TECHM",
+    "INE669C01036",
+    "28-AUG-2006"
+  ],
+  "hindustan-unilever": [
+    "Hindustan Unilever Limited",
+    "HINDUNILVR",
+    "INE030A01027",
+    "06-JUL-1995"
+  ],
+  "itc-limited": [
+    "ITC Limited",
+    "ITC",
+    "INE154A01025",
+    "23-AUG-1995"
+  ],
+  "maruti-suzuki-india": [
+    "Maruti Suzuki India Limited",
+    "MARUTI",
+    "INE585B01010",
+    "09-JUL-2003"
+  ],
+  "mahindra-and-mahindra": [
+    "Mahindra & Mahindra Limited",
+    "M&M",
+    "INE101A01026",
+    "03-JAN-1996"
+  ],
+  "titan-company": [
+    "Titan Company Limited",
+    "TITAN",
+    "INE280A01028",
+    "24-SEP-2004"
+  ],
+  "larsen-and-toubro": [
+    "Larsen & Toubro Limited",
+    "LT",
+    "INE018A01030",
+    "23-JUN-2004"
+  ],
+  "asian-paints": [
+    "Asian Paints Limited",
+    "ASIANPAINT",
+    "INE021A01026",
+    "31-MAY-1995"
+  ],
+  "sun-pharmaceutical-industries": [
+    "Sun Pharmaceutical Industries Limited",
+    "SUNPHARMA",
+    "INE044A01036",
+    "08-FEB-1995"
+  ],
+  "dr-reddy-s-laboratories": [
+    "Dr. Reddy's Laboratories Limited",
+    "DRREDDY",
+    "INE089A01031",
+    "30-MAY-2003"
+  ],
+  "cipla": [
+    "Cipla Limited",
+    "CIPLA",
+    "INE059A01026",
+    "08-FEB-1995"
+  ],
+  "apollo-hospitals": [
+    "Apollo Hospitals Enterprise Limited",
+    "APOLLOHOSP",
+    "INE437A01024",
+    "10-JAN-1996"
+  ],
+  "avenue-supermarts": [
+    "Avenue Supermarts Limited",
+    "DMART",
+    "INE192R01011",
+    "21-MAR-2017"
+  ],
+  "britannia-industries": [
+    "Britannia Industries Limited",
+    "BRITANNIA",
+    "INE216A01030",
+    "05-NOV-1998"
+  ],
+  "godrej-consumer-products": [
+    "Godrej Consumer Products Limited",
+    "GODREJCP",
+    "INE102D01028",
+    "20-JUN-2001"
+  ],
+  "eicher-motors": [
+    "Eicher Motors Limited",
+    "EICHERMOT",
+    "INE066A01021",
+    "07-SEP-2004"
+  ],
+  "bharat-electronics": [
+    "Bharat Electronics Limited",
+    "BEL",
+    "INE263A01024",
+    "19-JUL-2000"
+  ],
+  "tata-motors": [
+    "Tata Motors Limited",
+    "TMCV",
+    "INE1TAE01010",
+    "12-NOV-2025"
+  ],
+  "tata-steel": [
+    "Tata Steel Limited",
+    "TATASTEEL",
+    "INE081A01020",
+    "18-NOV-1998"
+  ],
+  "tata-consumer-products": [
+    "TATA CONSUMER PRODUCTS LIMITED",
+    "TATACONSUM",
+    "INE192A01025",
+    "18-NOV-1998"
+  ],
+  "tata-elxsi": [
+    "Tata Elxsi Limited",
+    "TATAELXSI",
+    "INE670A01012",
+    "17-SEP-2003"
+  ],
+  "tata-communications": [
+    "Tata Communications Limited",
+    "TATACOMM",
+    "INE151A01013",
+    "12-APR-1995"
+  ],
+  "tata-chemicals": [
+    "Tata Chemicals Limited",
+    "TATACHEM",
+    "INE092A01019",
+    "01-APR-1999"
+  ],
+  "tata-technologies": [
+    "Tata Technologies Limited",
+    "TATATECH",
+    "INE142M01025",
+    "30-NOV-2023"
+  ],
+  "tata-investment-corporation": [
+    "Tata Investment Corporation Limited",
+    "TATAINVEST",
+    "INE672A01026",
+    "24-JUN-1998"
+  ]
+}
