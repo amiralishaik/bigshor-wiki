@@ -8,7 +8,7 @@ Description: Premium BIGSHOR brand layer for the BIGSHOR Wiki parent theme.
 Author: BIGSHOR
 Author URI: https://bigshor.com/
 Template: bigshor-wiki-parent
-Version: 23.10.0
+Version: 23.11.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: bigshor-wiki-child
@@ -312,123 +312,7 @@ html[data-theme-mode="dark"] .header-nav a:hover{color:#f2d9b1}
 .bsw-news-card .bsw-archive-card-body{display:flex;flex:1;flex-direction:column;align-items:flex-start}
 .bsw-news-card .bsw-news-excerpt{color:var(--bsw-muted,#54595d);font-size:14px;line-height:1.7}
 .bsw-news-card .bsw-card-link{margin-top:auto;padding-top:12px}
-.bsw-news-categories{margin:8px 0 12px;color:var(--bsw-muted,#54595d);font-size:12px;font-weight:650}
-.bsw-news-categories a{display:inline-block;margin:0 5px 4px 0;padding:4px 8px;border:1px solid var(--bsw-line,#e5e9f0);border-radius:20px;color:var(--bsw-navy,#202122);text-decoration:none}
-.bsw-news-featured-image{margin:22px 0 28px}
-.bsw-news-featured-image img{display:block;width:100%;height:auto;max-height:620px;object-fit:cover;border-radius:12px}
-.bsw-news-featured-image figcaption{margin-top:8px;color:var(--bsw-muted,#54595d);font-size:12px}
-.bsw-news-content{max-width:900px;margin:0 auto}
-.bsw-news-article-header{margin-bottom:20px}
-@media(max-width:760px){.bsw-news-grid{grid-template-columns:1fr}.bsw-news-featured-image img{max-height:420px}.bsw-news-content{font-size:17px}}
-
-
-/* BIGSHOR official logo and palette overrides */
-.brand-mark{
-  width:46px;height:46px;flex:0 0 46px;overflow:hidden;
-  border:0!important;border-radius:0!important;background:transparent!important;
-  box-shadow:none!important;padding:0!important;
-}
-.brand-mark img{display:block;width:100%;height:100%;object-fit:cover}
-.brand-name{color:#202122!important}
-.brand-tag{color:#0645ad!important}
-.site-header{border-bottom:2px solid #0645ad}
-.header-register,.search-form button,.button,.wp-block-button__link{
-  background:#0645ad!important;border-color:#0645ad!important;color:#fff!important;
-}
-.header-register:hover,.search-form button:hover,.button:hover,.wp-block-button__link:hover{
-  background:#202122!important;border-color:#202122!important;color:#fff!important;
-}
-.wiki-primary-menu a:hover,.wiki-primary-menu .current-menu-item>a{
-  background:#fff0f0!important;color:#202122!important;border-bottom:2px solid #0645ad;
-}
-.side-title{color:#0645ad!important}
-.side-nav a:hover,.side-nav .current-menu-item>a{
-  background:#fff0f0!important;color:#202122!important;border-left:3px solid #0645ad!important;
-}
-.page-title{color:#202122!important}
-a{color:#d90000}
-a:hover{color:#202122}
-.home-intro{
-  background:linear-gradient(120deg,#202122 0%,#191919 78%,#0645ad 145%)!important;
-}
-.home-intro:after{content:"BS"!important;color:rgba(255,255,255,.07)!important}
-.home-card:hover,.wiki-panel:hover{border-color:#0645ad}
-.article-tools a,.wiki-community-tools a:hover{color:#d90000}
-:focus-visible{outline:3px solid #0645ad!important;outline-offset:2px}
-
-/* BIGSHOR v20.0.6 — light-only appearance retained; original navy/gold design restored. */
-.bsw-theme-toggle{display:none!important}
-:root{color-scheme:light!important}
-html,body{color-scheme:light!important}
-
-
-/* BIGSHOR v20.0.7 — Wikipedia/MediaWiki-inspired colour system.
-   The supplied BS monogram image remains the only corporate red/white logo asset. */
-:root{
- --ink:#202122; --muted:#54595d; --line:#a2a9b1; --blue:#0645ad;
- --bg:#f8f9fa; --paper:#fff; --soft:#eaecf0; --green:#14866d;
- --bsw-ink:#202122; --bsw-muted:#54595d; --bsw-line:#c8ccd1;
- --bsw-canvas:#f8f9fa; --bsw-paper:#fff; --bsw-link:#0645ad;
- --bsw-navy:#202122; --bsw-navy-2:#54595d; --bsw-gold:#72777d;
- color-scheme:light;
-}
-html,body{background:#f8f9fa!important;color:#202122!important;color-scheme:light!important}
-a,.article-body a,.wiki-content a,.entry-content a{color:#0645ad!important}
-a:visited,.article-body a:visited,.wiki-content a:visited{color:#0b0080!important}
-a:hover,a:focus{color:#0645ad!important;text-decoration:underline!important}
-.site-header,.header-inner,.header-nav,.header-nav .sub-menu,.header-navigation{
- background:#fff!important;color:#202122!important;border-color:#c8ccd1!important;
- box-shadow:none!important;backdrop-filter:none!important
-}
-.site-header{border-bottom:1px solid #c8ccd1!important}
-.site-footer{background:#f8f9fa!important;color:#202122!important;border-top:1px solid #c8ccd1!important}
-.brand,.brand-name{color:#202122!important}
-.brand-tag{color:#54595d!important}
-.brand-mark{background:#fff!important;color:#202122!important;border:1px solid #a2a9b1!important;box-shadow:none!important}
-.content,.page-…3429 tokens truncated…le{display:none}
-.page-shell{max-width:var(--wiki-content-width);margin:0 auto;padding:24px 28px 64px;display:block}
-.page-shell.no-sidebar{grid-template-columns:minmax(0,1fr)}
-.content{width:100%;max-width:100%;min-width:0}
-.breadcrumbs,.bsw-breadcrumbs{font-size:12px;color:#54595d;margin:0 0 14px;padding:0 0 8px;border-bottom:1px solid #eaecf0}
-.page-title,.bsw-article-header .page-title,.bsw-archive-header .page-title{font:normal 30px/1.25 Georgia,"Times New Roman",serif;letter-spacing:0;color:#202122;margin:0 0 12px;padding:0 0 9px;border-bottom:1px solid #a2a9b1}
-.bsw-eyebrow{font-size:11px;letter-spacing:.07em;color:#72777d;font-weight:600;margin:0 0 5px}
-.bsw-article-header,.bsw-archive-header,.bsw-entity-header{margin:0 0 20px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
-.bsw-article-deck,.subtitle{font-size:14px;color:#54595d;max-width:75ch}
-.bsw-article-byline,.wiki-meta,.bsw-card-meta{font-size:12px;color:#72777d}
-.wiki-community-tools,.bsw-article-actions,.article-tools{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid #a2a9b1;border-top:1px solid #eaecf0;margin:18px 0 20px;padding:0;background:transparent}
-.wiki-community-tools a,.bsw-article-actions a,.bsw-article-actions button,.article-tools a,.article-tools span{display:inline-block;padding:8px 12px;font-size:13px;border:0;border-right:1px solid #eaecf0;background:transparent;color:#0645ad}
-.wiki-community-tools a:hover,.bsw-article-actions a:hover{background:#eaecf0;text-decoration:none}
-.bsw-article-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;grid-template-areas:"body rail";gap:28px;align-items:start}
-.bsw-article-layout>.article-body{grid-area:body;min-width:0}
-.bsw-article-rail{grid-area:rail;position:sticky;top:18px}
-.bsw-toc-card,.bsw-article-rail>div{background:#f8f9fa;border:1px solid #c8ccd1;border-radius:0;padding:14px;margin:0 0 14px}
-.bsw-toc-card h2,.bsw-article-rail h2{font:600 14px Arial,sans-serif;margin:0 0 8px;border-bottom:1px solid #c8ccd1;padding-bottom:6px}
-.article-body{font-size:15px;line-height:1.7;max-width:100%;color:#202122}
-.article-body h2{font:normal 22px/1.3 Georgia,"Times New Roman",serif;border-bottom:1px solid #a2a9b1;padding:0 0 5px;margin:28px 0 12px}
-.article-body h3{font:600 17px/1.35 Arial,sans-serif;margin:22px 0 8px}
-.article-body p{margin:0 0 14px}
-.article-body table{border-collapse:collapse;max-width:100%;font-size:13px}
-.article-body th,.article-body td{border:1px solid #a2a9b1;padding:7px 9px}
-.article-body th{background:#eaecf0}
-.article-body blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid #a2a9b1;background:#f8f9fa;color:#54595d}
-.article-body figure,.article-body .wp-block-image{margin:16px 0;padding:5px;border:1px solid #c8ccd1;background:#f8f9fa}
-.article-body figcaption,.wp-element-caption{font-size:12px;color:#54595d;text-align:left;padding:5px}
-.bsw-archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.bsw-archive-card,.bsw-search-result,.wiki-list>li{background:#fff;border:1px solid #c8ccd1;border-radius:0;box-shadow:none;overflow:hidden}
-.bsw-archive-card{display:grid;grid-template-columns:180px minmax(0,1fr)}
-.bsw-archive-image img{display:block;width:100%;height:100%;min-height:160px;object-fit:cover}
-.bsw-archive-card-body{padding:15px}
-.bsw-archive-card h2,.bsw-search-result h2,.wiki-list h2{font:normal 20px/1.3 Georgia,"Times New Roman",serif;margin:4px 0 8px}
-.bsw-archive-card p,.bsw-search-result p{font-size:13px}
-.bsw-card-link{font-size:13px;font-weight:600}
-.bsw-search-results{max-width:900px}
-.bsw-search-result{padding:14px 16px;margin:0 0 12px}
-.bsw-entity-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px}
-.bsw-entity-visual{grid-column:2;grid-row:1}
-.bsw-entity-content{grid-column:1;grid-row:1}
-.bsw-news-article{max-width:1050px;margin:auto}
-.bsw-news-article-header .page-title{font-size:32px}
-.bsw-news-featured-image{margin:20px 0;background:#f8f9fa;border:1px solid #c8ccd1;padding:6px}
+.bsw-n…5429 tokens truncated…ccd1;padding:6px}
 .bsw-news-content{max-width:850px;margin:auto}
 .bsw-home{max-width:100%;font-family:Arial,sans-serif}
 .bsw-home-hero{border:1px solid #c8ccd1;border-radius:0;background:#f8f9fa;box-shadow:none}

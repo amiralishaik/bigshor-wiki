@@ -91,6 +91,12 @@ function bsw_reader_parts($rendered) {
             $menu->appendChild($correction);
         }
     }
+    foreach ($xp->query('.//h2[@id] | .//h3[@id]',$root) as $heading) {
+        if (preg_match('/^(references|sources|references and sources)$/iu',trim($heading->textContent," ¶\t\n\r"))) {
+            $parts['references'] = $heading->getAttribute('id');
+            break;
+        }
+    }
     foreach ($root->childNodes as $child) $parts['body'] .= $doc->saveHTML($child);
     return $parts;
 }

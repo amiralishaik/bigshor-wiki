@@ -1,4 +1,19 @@
 (() => {
+    const status = document.getElementById('wiki-copy-status');
+    for (const button of document.querySelectorAll('[data-wiki-copy]')) {
+        button.hidden = false;
+        button.addEventListener('click', async () => {
+            const text = button.dataset.wikiCopy;
+            try {
+                await navigator.clipboard.writeText(text);
+                if (status) status.textContent = 'Copied to clipboard.';
+                button.textContent = 'Copied';
+                window.setTimeout(() => { button.textContent = button.closest('#wiki-citation') ? 'Copy citation' : 'Copy article link'; }, 1800);
+            } catch {
+                window.prompt('Select and copy this text', text);
+            }
+        });
+    }
     const contents = document.querySelector('.wiki-contents');
     if (contents) {
         const wide = matchMedia('(min-width: 901px)');
