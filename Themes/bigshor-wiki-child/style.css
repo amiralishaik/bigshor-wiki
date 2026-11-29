@@ -1,5 +1,5 @@
-Warning: truncated output (original token count: 20429)
-Total output lines: 986
+Warning: truncated output (original token count: 20560)
+Total output lines: 994
 
 /*
 Theme Name: BIGSHOR Wiki Design (Child)
@@ -8,7 +8,7 @@ Description: Premium BIGSHOR brand layer for the BIGSHOR Wiki parent theme.
 Author: BIGSHOR
 Author URI: https://bigshor.com/
 Template: bigshor-wiki-parent
-Version: 23.11.0
+Version: 23.12.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: bigshor-wiki-child
@@ -312,13 +312,7 @@ html[data-theme-mode="dark"] .header-nav a:hover{color:#f2d9b1}
 .bsw-news-card .bsw-archive-card-body{display:flex;flex:1;flex-direction:column;align-items:flex-start}
 .bsw-news-card .bsw-news-excerpt{color:var(--bsw-muted,#54595d);font-size:14px;line-height:1.7}
 .bsw-news-card .bsw-card-link{margin-top:auto;padding-top:12px}
-.bsw-n…5429 tokens truncated…ccd1;padding:6px}
-.bsw-news-content{max-width:850px;margin:auto}
-.bsw-home{max-width:100%;font-family:Arial,sans-serif}
-.bsw-home-hero{border:1px solid #c8ccd1;border-radius:0;background:#f8f9fa;box-shadow:none}
-.bsw-home-section,.bsw-home-directory,.bsw-home-news{border:0;border-top:1px solid #a2a9b1;border-radius:0;background:#fff;padding:22px 0;margin:28px 0;box-shadow:none}
-.bsw-section-heading h2,.bsw-home-discover h2,.bsw-home-contribute h2{font:normal 23px/1.3 Georgia,"Times New Roman",serif}
-.bsw-home-quicklinks{border:1px solid #c8ccd1;border-radius:0;box-shadow:none}
+.bsw-n…5560 tokens truncated…border:1px solid #c8ccd1;border-radius:0;box-shadow:none}
 .bsw-home-quicklinks a{border-radius:0}
 .bsw-home-stats,.bsw-home-contribute,.bsw-home-discover{border-radius:0;box-shadow:none}
 .pagination{margin:24px 0}
@@ -668,3 +662,11 @@ body.home #main-content .bsw-recent-list time{display:inline-block;margin-inline
 @media(min-width:901px){.wiki-contents{float:left;max-width:min(34%,19rem);margin:0 1.5rem 1rem 0}}
 @media(max-width:650px){body.home #main-content .bsw-recent-list time{display:block;margin:0}.wiki-filter-form label{width:100%}}
 @media print{.wiki-section-menu{display:none}}
+.wiki-history li {margin-block:.6rem}
+.wiki-history li strong,.wiki-history li a+a {margin-inline-start:.4rem}
+.wiki-revision-diff .diff {width:100%;table-layout:fixed;border-collapse:collapse}
+.wiki-revision-diff td {padding:.45em;overflow-wrap:anywhere;white-space:normal}
+.wiki-revision-diff .diff-addedline {background:#e5f5e9;color:#123d26}
+.wiki-revision-diff .diff-deletedline {background:#fff0ec;color:#54251d}
+.wiki-revision-diff del {text-decoration:line-through}
+.wiki-revision-diff ins {text-decoration:underline}
