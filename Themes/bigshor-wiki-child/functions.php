@@ -94,3 +94,25 @@ function bsw_discovery_navigation() {
 }
 
 require_once __DIR__.'/discovery.php';
+
+// Core validates the reader's own message before inserting the private report.
+add_filter('wp_insert_post_data', static function ($data,$postarr) {
+    if ($data['post_type'] !== 'bsw_correction' || $data['post_status'] !== 'private'
+        || !(doing_action('admin_post_nopriv_bsw_submit_correction') || doing_action('admin_post_bsw_submit_correction'))
+        || !isset($_POST['wiki_report_revision'])) return $data;
+    $article_id = absint($postarr['meta_input']['_bsw_target_post_id'] ?? 0);
+    $article = get_post($article_id);
+    if (!$article || $article->post_type !== 'wiki_article') return $data;
+    $context = "Article: ".get_permalink($article);
+    $revision_id = is_scalar($_POST['wiki_report_revision']) ? absint($_POST['wiki_report_revision']) : 0;
+    $revision = $revision_id ? wp_get_post_revision($revision_id) : false;
+    if (bsw_revision_available($revision,$article) && get_metadata('post',$revision_id,'_bsw_public_reader_snapshot',true)) {
+        $context .= "\nRevision: ".$revision_id;
+    }
+    if (isset($_POST['wiki_section']) && is_string($_POST['wiki_section'])) {
+        $section = wp_html_excerpt(sanitize_text_field(wp_unslash($_POST['wiki_section'])),250);
+        if ($section !== '') $context .= "\nSection: ".$section;
+    }
+    $data['post_content'] .= wp_slash("\n\n".$context);
+    return $data;
+},10,2);

@@ -53,7 +53,7 @@ $citation = get_the_title().'. BIGSHOR Wiki. Updated '.get_the_modified_date().'
 <?php bsw_reader_related($id,get_post_field('post_content',$id)); ?>
 <details id="wiki-page-info" <?php if (bsw_filter_value('reader_panel') === 'info') echo 'open'; ?>><summary>Page information</summary><p>First published <?php echo esc_html(get_the_date()); ?> · By <?php the_author_posts_link(); ?></p></details>
 <?php if (shortcode_exists('bigshor_correction_form')): ?><details id="wiki-correction" <?php if(bsw_filter_value('reader_panel') === 'correction' || isset($_GET['bsw_correction']) || bsw_filter_value('section_note')) echo 'open'; ?>><summary>Suggest a correction</summary><?php $form = do_shortcode('[bigshor_correction_form post_id="'.$id.'"]');
-$context = 'Article: '.get_the_title().' · '.$url."\n".($rev_id ? 'Revision: '.$rev_id : 'Last updated: '.get_the_modified_date('c'))."\nSection: ".bsw_filter_value('section_note')."\nCorrection: ";
-echo preg_replace_callback('~(<textarea[^>]+name="correction_message"[^>]*>)(</textarea>)~', static function ($m) use ($context) { return $m[1].esc_textarea($context).$m[2]; }, $form); ?></details><?php endif; ?>
+$context_fields = '<label for="wiki-correction-section">Article section (optional)</label><input type="text" id="wiki-correction-section" name="wiki_section" maxlength="250" value="'.esc_attr(bsw_filter_value('section_note')).'"><input type="hidden" name="wiki_report_revision" value="'.(int)$rev_id.'">';
+echo str_replace('<label for="bsw-correction-message">',$context_fields.'<label for="bsw-correction-message">',$form); ?></details><?php endif; ?>
 <?php if (!empty($parts['contents'])): ?><p class="wiki-top-link"><a href="#article-title">Back to top ↑</a></p><?php endif; ?>
 <?php endif; endwhile; get_footer(); ?>

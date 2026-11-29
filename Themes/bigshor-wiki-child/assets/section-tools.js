@@ -37,9 +37,10 @@
         if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         const panel = document.querySelector('#wiki-correction');
         const message = panel?.querySelector('textarea[name="correction_message"]');
-        if (!message || !/^Section:.*$/m.test(message.value)) return;
+        const section = panel?.querySelector('[name="wiki_section"]');
+        if (!message || !section) return;
         event.preventDefault();
-        message.value = message.value.replace(/^Section:.*$/m, () => 'Section: ' + link.dataset.correctionSection);
+        section.value = link.dataset.correctionSection;
         panel.open = true;
         message.focus();
         panel.scrollIntoView({block:'center'});
