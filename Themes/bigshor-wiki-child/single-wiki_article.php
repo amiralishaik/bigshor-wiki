@@ -5,8 +5,9 @@ get_header();
 while (have_posts()) : the_post();
     $id = get_the_ID();
     $url = get_permalink();
-    $talk = isset($_GET['wiki_talk']);
-    $history = isset($_GET['bsw_history']);
+    $view = isset($_GET['reader_view']) && is_string($_GET['reader_view']) ? sanitize_key($_GET['reader_view']) : '';
+    $talk = $view === 'talk';
+    $history = $view === 'history' || isset($_GET['bsw_history']);
     $edit = isset($_GET['bsw_edit']);
     $snapshot = isset($_GET['wiki_revision']);
     $reader = !$talk && !$history && !$edit && !$snapshot;
@@ -21,8 +22,8 @@ if ($parts['lead']) echo '<div class="wiki-reading-lead">'.$parts['lead'].'</div
 <p class="wiki-updated">Last updated <time datetime="<?php echo esc_attr(get_the_modified_date('c')); ?>"><?php echo esc_html(get_the_modified_date()); ?></time></p>
 <nav class="wiki-reading-actions" aria-label="Article tools">
 <a href="<?php echo esc_url($url); ?>" <?php if($reader) echo 'aria-current="page"'; ?>>Read</a>
-<a href="<?php echo esc_url(add_query_arg('wiki_talk',1,$url)); ?>" <?php if($talk) echo 'aria-current="page"'; ?>>Talk</a>
-<a href="<?php echo esc_url(add_query_arg('bsw_history',1,$url)); ?>" <?php if($history) echo 'aria-current="page"'; ?>>View history</a>
+<a href="<?php echo esc_url(add_query_arg('reader_view','talk',$url)); ?>" <?php if($talk) echo 'aria-current="page"'; ?>>Talk</a>
+<a href="<?php echo esc_url(add_query_arg('reader_view','history',$url)); ?>" <?php if($history) echo 'aria-current="page"'; ?>>View history</a>
 <?php if(current_user_can('edit_post',$id)): ?><a href="<?php echo esc_url(add_query_arg('bsw_edit',$id,$url)); ?>">Edit</a><?php endif; ?>
 <?php if ($reader): ?><details><summary>Tools</summary><div class="wiki-tools-list">
 <a href="#wiki-citation">Cite this page</a><button type="button" data-bsw-copy-link>Copy article link</button><?php if($rev_id): ?> <a href="<?php echo esc_url(add_query_arg('wiki_revision',$rev_id,$url)); ?>">Revision link</a><?php endif; ?><button type="button" data-bsw-print>Print / Save PDF</button><a href="#wiki-page-info">Page information</a>
@@ -34,7 +35,20 @@ $r = wp_get_post_revision(absint($_GET['wiki_revision']));
 if (bsw_revision_available($r,get_post()) && get_metadata('post',$r->ID,'_bsw_public_reader_snapshot',true)) {
     echo '<section><h2>Saved revision</h2><p>'.esc_html(get_date_from_gmt($r->post_date_gmt,'Y-m-d H:i')).'</p><h3>'.esc_html($r->post_title).'</h3>'.wp_kses_post(wpautop(strip_shortcodes($r->post_content))).'</section>';
 } else { echo '<p>This revision is unavailable.</p>'; }
-elseif ($edit || $history): the_content(); else: ?>
+elseif ($history):
+    bsw_published_revision(get_post());
+    $revisions = wp_get_post_revisions($id,array('meta_key'=>'_bsw_public_reader_snapshot','meta_value'=>'1','posts_per_page'=>-1));
+    echo '<section><h2>Published revision history</h2>';
+    $items = array();
+    foreach ($revisions as $revision) {
+        if (!bsw_revision_available($revision,get_post())) continue;
+        $revision_url = add_query_arg('wiki_revision',$revision->ID,$url);
+        $label = get_date_from_gmt($revision->post_date_gmt,'F j, Y H:i:s').' · Revision '.$revision->ID;
+        $items[] = '<li><a href="'.esc_url($revision_url).'">'.esc_html($label).'</a></li>';
+    }
+    echo $items ? '<ol>'.implode('',$items).'</ol>' : '<p>No public revisions have been saved yet.</p>';
+    echo '</section>';
+elseif ($edit): the_content(); else: ?>
 <article id="article-content" class="article-body bsw-article-content wiki-reading-body" aria-labelledby="article-title"><?php bsw_geography_panel(get_post(),strpos($parts['body'],'wiki-infobox')!==false || strpos($parts['body'],'bsw45-infobox')!==false); echo $parts['body']; wp_link_pages(); ?></article>
 <?php $terms=get_the_term_list($id,'wiki_topic','',' · '); if($terms && !is_wp_error($terms)) echo '<p class="wiki-reader-topics">Topics · '.wp_kses_post($terms).'</p>'; ?>
 <?php bsw_reader_related($id,get_post_field('post_content',$id)); ?>
