@@ -94,7 +94,7 @@ if ( ! function_exists('has_site_icon') || ! has_site_icon() ) {
     </div>
   </aside>
   <div class="mw-main-column">
-    <?php if (!is_singular('wiki_article')) : ?>
+    <?php if (!is_singular('wiki_article') && !is_front_page()) : ?>
     <div class="mw-page-tabs">
       <div class="mw-tabs-left"><a class="<?php echo is_front_page() ? 'is-active' : ''; ?>" href="<?php echo esc_url(home_url('/')); ?>">Main page</a><a href="<?php echo esc_url(is_singular('wiki_article') ? get_comments_link() : home_url('/community-portal/')); ?>"><?php echo is_singular('wiki_article') ? 'Talk' : 'Community'; ?></a></div>
       <div class="mw-tabs-right">
