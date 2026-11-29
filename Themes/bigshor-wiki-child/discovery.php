@@ -26,5 +26,5 @@ add_action('pre_get_posts', static function ($query) {
 },30);
 
 add_action('wp_enqueue_scripts',static function () {
-    if (is_singular('wiki_article')) wp_enqueue_script('bsw-section-tools',get_stylesheet_directory_uri().'/assets/section-tools.js',array(),'23.12.1',true);
+    if (is_singular('wiki_article')) wp_enqueue_script('bsw-section-tools',get_stylesheet_directory_uri().'/assets/section-tools.js',array(),'23.13.0',true);
 });

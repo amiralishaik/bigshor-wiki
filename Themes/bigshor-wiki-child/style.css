@@ -1,5 +1,5 @@
-Warning: truncated output (original token count: 20560)
-Total output lines: 994
+Warning: truncated output (original token count: 20662)
+Total output lines: 999
 
 /*
 Theme Name: BIGSHOR Wiki Design (Child)
@@ -8,7 +8,7 @@ Description: Premium BIGSHOR brand layer for the BIGSHOR Wiki parent theme.
 Author: BIGSHOR
 Author URI: https://bigshor.com/
 Template: bigshor-wiki-parent
-Version: 23.12.1
+Version: 23.13.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: bigshor-wiki-child
@@ -312,12 +312,7 @@ html[data-theme-mode="dark"] .header-nav a:hover{color:#f2d9b1}
 .bsw-news-card .bsw-archive-card-body{display:flex;flex:1;flex-direction:column;align-items:flex-start}
 .bsw-news-card .bsw-news-excerpt{color:var(--bsw-muted,#54595d);font-size:14px;line-height:1.7}
 .bsw-news-card .bsw-card-link{margin-top:auto;padding-top:12px}
-.bsw-n…5560 tokens truncated…border:1px solid #c8ccd1;border-radius:0;box-shadow:none}
-.bsw-home-quicklinks a{border-radius:0}
-.bsw-home-stats,.bsw-home-contribute,.bsw-home-discover{border-radius:0;box-shadow:none}
-.pagination{margin:24px 0}
-.pagination a,.pagination span{display:inline-block;padding:6px 10px;border:1px solid #c8ccd1;margin:0 3px 4px 0;font-size:13px}
-.site-footer{background:#f8f9fa;border-top:1px solid #c8ccd1;color:#54595d;margin-top:40px}
+.bsw-n…5662 tokens truncated…lor:#54595d;margin-top:40px}
 .footer-inner{max-width:var(--wiki-content-width);margin:auto;padding:22px 28px;font-size:12px}
 .footer-nav{max-width:var(--wiki-content-width);margin:auto;padding:0 28px 18px}
 .footer-nav ul{display:flex;gap:18px;flex-wrap:wrap;list-style:none;padding:0;margin:0}
@@ -670,3 +665,8 @@ body.home #main-content .bsw-recent-list time{display:inline-block;margin-inline
 .wiki-revision-diff .diff-deletedline {background:#fff0ec;color:#54251d}
 .wiki-revision-diff del {text-decoration:line-through}
 .wiki-revision-diff ins {text-decoration:underline}
+
+.wiki-section-menu summary {min-height:36px;padding:.45rem .7rem;line-height:1.5}
+.wiki-section-menu button {font:inherit;padding:.45rem .7rem;cursor:pointer}
+.wiki-section-menu :is(a,button,summary):focus-visible {outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:650px){.wiki-section-menu summary,.wiki-section-menu a,.wiki-section-menu button {min-height:44px;box-sizing:border-box}}

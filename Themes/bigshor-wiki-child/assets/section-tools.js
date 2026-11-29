@@ -1,6 +1,7 @@
 (() => {
     const status = document.getElementById('wiki-copy-status');
     for (const button of document.querySelectorAll('[data-wiki-copy]')) {
+        const label = button.textContent;
         button.hidden = false;
         button.addEventListener('click', async () => {
             const text = button.dataset.wikiCopy;
@@ -8,7 +9,7 @@
                 await navigator.clipboard.writeText(text);
                 if (status) status.textContent = 'Copied to clipboard.';
                 button.textContent = 'Copied';
-                window.setTimeout(() => { button.textContent = button.closest('#wiki-citation') ? 'Copy citation' : 'Copy article link'; }, 1800);
+                window.setTimeout(() => { button.textContent = label; }, 1800);
             } catch {
                 window.prompt('Select and copy this text', text);
             }

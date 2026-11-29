@@ -79,12 +79,17 @@ function bsw_reader_parts($rendered) {
             $section = trim(str_replace('¶','',$heading->textContent));
             $menu = $doc->createElement('details');
             $menu->setAttribute('class','wiki-section-menu');
-            $summary = $doc->createElement('summary','¶');
+            $summary = $doc->createElement('summary','Section tools');
             $summary->setAttribute('aria-label','Section tools for '.$section);
             $menu->appendChild($summary);
             $heading->parentNode->insertBefore($menu,$heading->nextSibling);
             $anchor->nodeValue = 'Link to section';
             $menu->appendChild($anchor);
+            $copy = $doc->createElement('button','Copy section link');
+            $copy->setAttribute('type','button');
+            $copy->setAttribute('hidden','hidden');
+            $copy->setAttribute('data-wiki-copy',get_permalink().'#'.rawurlencode($heading->getAttribute('id')));
+            $menu->appendChild($copy);
             $correction = $doc->createElement('a','Suggest a correction');
             $correction->setAttribute('href',add_query_arg('section_note',$section,get_permalink()).'#wiki-correction');
             $correction->setAttribute('data-correction-section',$section);

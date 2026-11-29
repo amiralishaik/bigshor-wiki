@@ -50,6 +50,10 @@ elseif ($edit): the_content(); else: ?>
 $citation = get_the_title().'. BIGSHOR Wiki. Updated '.get_the_modified_date().'. '.$cite_url; ?>
 <section id="wiki-citation"><h2>Cite this page</h2><p><?php echo esc_html(get_the_title().'. BIGSHOR Wiki. Updated '.get_the_modified_date().'. '); ?><a href="<?php echo esc_url($cite_url); ?>"><?php echo $rev_id ? 'Saved revision '.(int)$rev_id : esc_html($url); ?></a></p><button type="button" data-wiki-copy="<?php echo esc_attr($citation); ?>" hidden>Copy citation</button></section>
 <p class="screen-reader-text" role="status" id="wiki-copy-status"></p>
+<?php $record = get_page_by_path(get_post_field('post_name',$id),OBJECT,'bsw_knowledge_entity');
+if ($record && $record->post_status === 'publish' && !$record->post_password && $record->post_title === get_post_field('post_title',$id)): ?>
+<p class="wiki-directory-record"><a href="<?php echo esc_url(get_permalink($record)); ?>">View the directory record for <?php the_title(); ?></a></p>
+<?php endif; ?>
 <?php bsw_reader_related($id,get_post_field('post_content',$id)); ?>
 <details id="wiki-page-info" <?php if (bsw_filter_value('reader_panel') === 'info') echo 'open'; ?>><summary>Page information</summary><p>First published <?php echo esc_html(get_the_date()); ?> · By <?php the_author_posts_link(); ?></p></details>
 <?php if (shortcode_exists('bigshor_correction_form')): ?><details id="wiki-correction" <?php if(bsw_filter_value('reader_panel') === 'correction' || isset($_GET['bsw_correction']) || bsw_filter_value('section_note')) echo 'open'; ?>><summary>Suggest a correction</summary><?php $form = do_shortcode('[bigshor_correction_form post_id="'.$id.'"]');
