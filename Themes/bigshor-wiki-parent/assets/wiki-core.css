@@ -214,3 +214,5 @@ body.home #main-content .bsw-recent-list p { overflow: hidden; text-overflow: el
     body nav.mw-primary-navigation { display: none; }
     body .wiki-close-menu { display: block; min-height: 44px; margin: 0 0 12px auto; padding: 6px 14px; }
 }
+body nav.mw-primary-navigation .mw-primary-navigation-inner .wiki-reader-menu > li > a { color: #fff !important; background: #14243b; }
+body nav.mw-primary-navigation .wiki-reader-menu > li > a:hover { background: #274568; }
