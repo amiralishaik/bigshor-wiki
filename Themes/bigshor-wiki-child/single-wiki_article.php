@@ -13,7 +13,12 @@ while (have_posts()) : the_post();
     $reader = !$talk && !$history && !$edit && !$snapshot;
     $rev_id = $reader ? bsw_published_revision(get_post()) : 0;
 ?>
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a> › <a href="<?php echo esc_url(get_post_type_archive_link('wiki_article')); ?>">Articles</a> › <?php the_title(); ?></nav>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a> › <a href="<?php echo esc_url(get_post_type_archive_link('wiki_article')); ?>">Articles</a> › <?php $topics = get_the_terms($id,'wiki_topic');
+if ($topics && !is_wp_error($topics)) {
+    usort($topics,static function($a,$b){return $a->count <=> $b->count ?: $a->term_id <=> $b->term_id;});
+    $topic_url = get_term_link($topics[0]);
+    if (!is_wp_error($topic_url)) echo '<a href="'.esc_url($topic_url).'">'.esc_html($topics[0]->name).'</a> › ';
+} the_title(); ?></nav>
 <h1 id="article-title" class="page-title"><?php the_title(); ?></h1>
 <?php if (post_password_required()) { echo get_the_password_form(); continue; }
 $parts = $reader ? bsw_reader_parts(apply_filters('the_content',get_the_content())) : array('lead'=>'','body'=>'');
@@ -22,7 +27,7 @@ if ($parts['lead']) echo '<div class="wiki-reading-lead">'.$parts['lead'].'</div
 <p class="wiki-updated">Last updated <time datetime="<?php echo esc_attr(get_the_modified_date('c')); ?>"><?php echo esc_html(get_the_modified_date()); ?></time></p>
 <nav class="wiki-reading-actions" aria-label="Article tools">
 <a href="<?php echo esc_url($url); ?>" <?php if($reader) echo 'aria-current="page"'; ?>>Read</a>
-<a href="<?php echo esc_url(add_query_arg('reader_view','talk',$url)); ?>" <?php if($talk) echo 'aria-current="page"'; ?>>Talk</a>
+<a href="<?php echo esc_url(add_query_arg('reader_view','talk',$url)); ?>" <?php if($talk) echo 'aria-current="page"'; ?>>Discussion</a>
 <a href="<?php echo esc_url(add_query_arg('reader_view','history',$url)); ?>" <?php if($history) echo 'aria-current="page"'; ?>>View history</a>
 <?php if(current_user_can('edit_post',$id)): ?><a href="<?php echo esc_url(add_query_arg('bsw_edit',$id,$url)); ?>">Edit</a><?php endif; ?>
 <?php if ($reader): ?><details><summary>Tools</summary><div class="wiki-tools-list">
@@ -49,12 +54,12 @@ elseif ($history):
     echo $items ? '<ol>'.implode('',$items).'</ol>' : '<p>No public revisions have been saved yet.</p>';
     echo '</section>';
 elseif ($edit): the_content(); else: ?>
-<article id="article-content" class="article-body bsw-article-content wiki-reading-body" aria-labelledby="article-title"><?php bsw_geography_panel(get_post(),strpos($parts['body'],'wiki-infobox')!==false || strpos($parts['body'],'bsw45-infobox')!==false); echo $parts['body']; wp_link_pages(); ?></article>
+<article id="article-content" class="article-body bsw-article-content wiki-reading-body" aria-labelledby="article-title"><?php echo $parts['contents'] ?? ''; bsw_geography_panel(get_post(),strpos($parts['body'],'wiki-infobox')!==false || strpos($parts['body'],'bsw45-infobox')!==false); echo $parts['body']; wp_link_pages(); ?></article>
 <?php $terms=get_the_term_list($id,'wiki_topic','',' · '); if($terms && !is_wp_error($terms)) echo '<p class="wiki-reader-topics">Topics · '.wp_kses_post($terms).'</p>'; ?>
-<?php bsw_reader_related($id,get_post_field('post_content',$id)); ?>
 <section id="wiki-citation"><h2>Cite this page</h2><p><?php the_title(); ?>. BIGSHOR Wiki. Updated <?php echo esc_html(get_the_modified_date()); ?>. <a href="<?php echo esc_url($url); ?>"><?php echo esc_html($url); ?></a></p></section>
+<?php bsw_reader_related($id,get_post_field('post_content',$id)); ?>
 <details id="wiki-page-info"><summary>Page information</summary><p>First published <?php echo esc_html(get_the_date()); ?> · By <?php the_author_posts_link(); ?></p></details>
-<?php if (shortcode_exists('bigshor_correction_form')): ?><details id="wiki-correction" <?php if(isset($_GET['bsw_correction'])) echo 'open'; ?>><summary>Suggest a correction</summary><?php $form = do_shortcode('[bigshor_correction_form post_id="'.$id.'"]');
-$context = 'Article: '.get_the_title().' · '.$url."\n".($rev_id ? 'Revision: '.$rev_id : 'Last updated: '.get_the_modified_date('c'))."\nSection: \nCorrection: ";
+<?php if (shortcode_exists('bigshor_correction_form')): ?><details id="wiki-correction" <?php if(isset($_GET['bsw_correction']) || bsw_filter_value('section_note')) echo 'open'; ?>><summary>Suggest a correction</summary><?php $form = do_shortcode('[bigshor_correction_form post_id="'.$id.'"]');
+$context = 'Article: '.get_the_title().' · '.$url."\n".($rev_id ? 'Revision: '.$rev_id : 'Last updated: '.get_the_modified_date('c'))."\nSection: ".bsw_filter_value('section_note')."\nCorrection: ";
 echo preg_replace_callback('~(<textarea[^>]+name="correction_message"[^>]*>)(</textarea>)~', static function ($m) use ($context) { return $m[1].esc_textarea($context).$m[2]; }, $form); ?></details><?php endif; ?>
 <?php endif; endwhile; get_footer(); ?>

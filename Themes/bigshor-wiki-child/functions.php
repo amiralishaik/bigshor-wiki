@@ -76,3 +76,21 @@ add_action('post_updated', static function ($id,$after,$before) {
         update_post_meta($id,'_bsw_v13_verification','in_review');
     }
 },20,3);
+
+function bsw_discovery_navigation() {
+    $destinations = array(
+        array('Home', '/', is_front_page()),
+        array('All articles', '/wiki/', is_post_type_archive('wiki_article') || is_singular('wiki_article')),
+        array('Browse topics', '/browse-topics/', is_page('browse-topics') || is_tax('wiki_topic')),
+        array('Directory', '/knowledge-entities/', is_post_type_archive('bsw_knowledge_entity') || is_singular('bsw_knowledge_entity') || is_page('knowledge-entities')),
+        array('Community', '/community-portal/', is_page('community-portal')),
+    );
+    echo '<ul class="mw-primary-menu wiki-reader-menu">';
+    foreach ($destinations as $destination) {
+        list($label, $path, $active) = $destination;
+        printf('<li><a href="%s"%s>%s</a></li>', esc_url(home_url($path)), $active ? ' aria-current="location"' : '', esc_html($label));
+    }
+    echo '</ul>';
+}
+
+require_once __DIR__.'/discovery.php';

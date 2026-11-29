@@ -44,6 +44,53 @@ function bsw_reader_parts($rendered) {
             $parts['body'] = '<aside class="wiki-geo-panel wiki-state-facts"><strong>Company overview</strong>'.$facts.'</aside>';
         }
     }
+    $box = $xp->query('.//*['.$has('wiki-infobox-body').']',$root)->item(0);
+    if ($box && has_term('Companies','wiki_topic',get_the_ID())) {
+        $first = $box->firstChild;
+        $fields = $xp->query('./p[strong]',$box);
+        foreach (array('industry','headquarters','founder') as $name) {
+            foreach ($fields as $field) {
+                if (stripos(trim($field->getElementsByTagName('strong')->item(0)->textContent),$name) === 0)
+                    $box->insertBefore($field,$first);
+            }
+        }
+        $registered = $xp->query('./dl[@class="wiki-exchange-facts"]/dt[text()="Registered name"]',$box)->item(0);
+        if ($registered && $registered->nextSibling) {
+            $legal = $doc->createElement('dl');
+            $value = $registered->nextSibling;
+            $legal->appendChild($registered);
+            $legal->appendChild($value);
+            $box->insertBefore($legal,$box->firstChild);
+        }
+    }
+    $toc = $xp->query('.//*['.$has('bsw45-toc').']',$root)->item(0);
+    if ($toc) {
+        $details = $doc->createElement('details');
+        $details->setAttribute('class','wiki-contents');
+        $details->appendChild($doc->createElement('summary','Contents'));
+        $list = $xp->query('.//ol',$toc)->item(0);
+        if ($list) $details->appendChild($list);
+        $parts['contents'] = $doc->saveHTML($details);
+        $toc->parentNode->removeChild($toc);
+    }
+    if (shortcode_exists('bigshor_correction_form')) {
+        foreach ($xp->query('.//a['.$has('bsw45-section-anchor').']',$root) as $anchor) {
+            $heading = $anchor->parentNode;
+            $section = trim(str_replace('¶','',$heading->textContent));
+            $menu = $doc->createElement('details');
+            $menu->setAttribute('class','wiki-section-menu');
+            $summary = $doc->createElement('summary','¶');
+            $summary->setAttribute('aria-label','Section tools for '.$section);
+            $menu->appendChild($summary);
+            $heading->parentNode->insertBefore($menu,$heading->nextSibling);
+            $anchor->nodeValue = 'Link to section';
+            $menu->appendChild($anchor);
+            $correction = $doc->createElement('a','Suggest a correction');
+            $correction->setAttribute('href',add_query_arg('section_note',$section,get_permalink()).'#wiki-correction');
+            $correction->setAttribute('data-correction-section',$section);
+            $menu->appendChild($correction);
+        }
+    }
     foreach ($root->childNodes as $child) $parts['body'] .= $doc->saveHTML($child);
     return $parts;
 }
@@ -89,10 +136,28 @@ function bsw_reader_related($id,$raw) {
         if ($other && $other->ID !== $id && $other->post_status === 'publish' && !$other->post_password) $items[$other->ID] = $other;
         if (count($items)===4) break;
     }
-    $terms = wp_get_post_terms($id,'wiki_topic',array('fields'=>'ids'));
-    if ($terms && !is_wp_error($terms) && count($items)<4) {
-        $more = get_posts(array('post_type'=>'wiki_article','post_status'=>'publish','has_password'=>false,'numberposts'=>4-count($items),'exclude'=>array_merge(array($id),array_keys($items),array_keys(bsw_article_redirects())),'tax_query'=>array(array('taxonomy'=>'wiki_topic','field'=>'term_id','terms'=>$terms))));
-        foreach ($more as $other) $items[$other->ID] = $other;
+    // Match named subjects in editorial prose, with infobox relationships first.
+    $plain = wp_strip_all_tags(strip_shortcodes(preg_split('~<h[2-4][^>]*>\s*References~i',$raw,2)[0]));
+    $candidates = get_transient('bsw_related_titles_v2310');
+    if ($candidates === false) {
+        $candidates = array();
+        $records = get_posts(array('post_type'=>'wiki_article','post_status'=>'publish','has_password'=>false,'numberposts'=>-1,'orderby'=>'title','order'=>'ASC','update_post_meta_cache'=>false,'update_post_term_cache'=>false));
+        foreach ($records as $record) $candidates[$record->ID] = $record->post_title;
+        set_transient('bsw_related_titles_v2310',$candidates,HOUR_IN_SECONDS);
+    }
+    preg_match_all('~<strong[^>]*>\s*(?:co-?founders?|founders?|parent company|subsidiary)[^<]*</strong>([^<]+)~iu',$raw,$relationships);
+    $named = implode(' ',array_map('wp_strip_all_tags',$relationships[1]));
+    $scores = array();
+    foreach ($candidates as $other_id=>$name) {
+        if ((int)$other_id === (int)$id || strlen($name)<4 || isset($items[$other_id])) continue;
+        $pattern = '~(?<![\pL\pN])'.preg_quote($name,'~').'(?![\pL\pN])~iu';
+        if (preg_match($pattern,$plain,$match,PREG_OFFSET_CAPTURE)) $scores[$other_id] = preg_match($pattern,$named) ? -1 : $match[0][1];
+    }
+    asort($scores);
+    foreach (array_keys($scores) as $other_id) {
+        if (count($items)>=4) break;
+        $record = get_post($other_id);
+        if ($record && $record->post_status==='publish' && !$record->post_password) $items[$other_id]=$record;
     }
     if (!$items) return;
     echo '<section class="bsw-related-section"><h2>Related articles</h2><ul>';
