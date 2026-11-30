@@ -31,18 +31,11 @@ if ( ! function_exists('has_site_icon') || ! has_site_icon() ) {
     <?php if (!is_front_page()) : ?><div class="mw-search"><?php get_search_form(); ?></div><?php endif; ?>
     <div class="mw-header-actions">
       <a class="mw-header-language" href="<?php echo esc_url(home_url('/wiki-languages/')); ?>" aria-label="Browse languages">Languages</a>
-      <button class="mw-appearance-toggle" type="button" aria-expanded="false" aria-controls="mw-appearance-panel">
+      <button class="mw-appearance-toggle" aria-label="Reading appearance" type="button" aria-expanded="false" aria-controls="mw-appearance-panel">
         <span aria-hidden="true">A</span> Appearance
       </button>
       <div class="mw-personal-tools">
-      <?php if (is_user_logged_in()) : ?>
-        <a href="<?php echo esc_url(home_url('/my-account/')); ?>">My account</a>
-        <a href="<?php echo esc_url(home_url('/my-watchlist/')); ?>">Watchlist</a>
-        <a href="<?php echo esc_url(wp_logout_url(home_url('/'))); ?>">Log out</a>
-      <?php else : ?>
-        <a href="<?php echo esc_url(home_url('/register/')); ?>">Create account</a>
-        <a href="<?php echo esc_url(home_url('/login/')); ?>">Log in</a>
-      <?php endif; ?>
+        <?php get_template_part('account-links'); ?>
       </div>
     </div>
   </div>
@@ -76,6 +69,9 @@ if ( ! function_exists('has_site_icon') || ! has_site_icon() ) {
 <div class="mw-site-layout">
   <aside id="mw-sidebar" class="mw-sidebar" aria-label="Main navigation">
     <button class="wiki-close-menu" type="button">Close menu</button>
+    <?php if (is_singular('wiki_article')) : ?>
+    <div class="mw-sidebar-section wiki-mobile-account"><h2>Account</h2><?php get_template_part('account-links'); ?></div>
+    <?php endif; ?>
     <div class="mw-sidebar-section"><h2>Navigation</h2><?php bsw_discovery_navigation(); ?></div>
     <div class="mw-sidebar-section"><h2>Participation</h2><ul>
       <li><a href="<?php echo esc_url(home_url('/contributor-guide/')); ?>">Contribute</a></li>

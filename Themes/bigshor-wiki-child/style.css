@@ -5,7 +5,7 @@ Description: Premium BIGSHOR brand layer for the BIGSHOR Wiki parent theme.
 Author: BIGSHOR
 Author URI: https://bigshor.com/
 Template: bigshor-wiki-parent
-Version: 23.16.0
+Version: 23.16.1
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: bigshor-wiki-child
@@ -1117,16 +1117,20 @@ body.single-wiki_article nav.mw-primary-navigation {display:none}
 .single-wiki_article .wiki-infobox-body dl dt,.single-wiki_article .wiki-geo-panel dt {font-weight:600}
 .single-wiki_article .wiki-infobox-body dl dd,.single-wiki_article .wiki-geo-panel dd {margin:0;overflow-wrap:anywhere}
 .single-wiki_article .wiki-infobox-body small,.single-wiki_article .wiki-infobox-logo small {font-size:.83em;line-height:1.4}
-.wiki-heading-toggle {display:none}
 @media(max-width:650px){
 .single-wiki_article .wiki-reading-actions>.wiki-read-tab {display:none}
 .single-wiki_article .wiki-reading-actions>a[href*="history"] {margin-inline-start:auto}
-.single-wiki_article .wiki-section-panel[hidden] {display:none}
-.single-wiki_article .wiki-heading-toggle {display:inline-grid;place-items:center;min-height:44px;width:34px;margin-inline-end:.3rem;color:inherit;font:inherit;border:0;background:transparent;vertical-align:middle}
-.wiki-heading-toggle::after {content:"";width:.34em;height:.34em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
-.wiki-heading-toggle[aria-expanded=true]::after {transform:rotate(45deg)}
-.single-wiki_article .bsw45-sections h2:has(.wiki-heading-toggle[aria-expanded=false])+.wiki-section-menu {display:none}
 }
-@media print {.wiki-heading-toggle,.wiki-header-menu {display:none!important}.wiki-section-panel[hidden] {display:block!important}}
 .single-wiki_article .wiki-reading-actions details:not([open])>.wiki-tools-list {display:none}
 .single-wiki_article .wiki-reading-actions details[open]>.wiki-tools-list {position:absolute;inset-inline-end:0;top:100%;z-index:12;min-width:11rem;max-width:85vw;background:var(--paper,#fff);box-shadow:0 3px 10px #0002}
+
+.wiki-mobile-account {display:none}
+@media (max-width:650px) {
+    body.single-wiki_article .mw-header-inner {grid-template-columns:44px minmax(0,1fr) 44px;column-gap:6px}
+    body.single-wiki_article .mw-header-actions .mw-personal-tools {display:none!important}
+    body.single-wiki_article .mw-header-inner :is(.mw-sidebar-toggle,.mw-appearance-toggle) {display:grid;place-items:center;width:44px;height:44px;min-width:0;padding:0;border:0;background:transparent}
+    body.single-wiki_article .mw-header-inner .mw-brand {justify-self:start;gap:7px}
+    body.single-wiki_article .mw-brand strong {font-size:1.15rem}
+    body.single-wiki_article .wiki-mobile-account {display:grid;gap:.5rem}
+}
+@media print { .wiki-header-menu {display:none!important} }
