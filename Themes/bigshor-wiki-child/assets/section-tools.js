@@ -17,7 +17,7 @@
     }
     const contents = document.querySelector('.wiki-contents');
     if (contents) {
-        const wide = matchMedia('(min-width: 901px)');
+        const wide = matchMedia('(min-width: 1120px)');
         contents.open = wide.matches;
         wide.addEventListener('change', event => { contents.open = event.matches; });
     }
@@ -158,3 +158,13 @@
     place();
     wide.addEventListener('change',place);
 })();
+
+// Use the drawer's close action so Escape also clears its backdrop and restores focus.
+document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const close = document.querySelector('body.mw-sidebar-open #mw-sidebar.is-open .wiki-close-menu');
+    if (close) {
+        event.preventDefault();
+        close.click();
+    }
+}, true);

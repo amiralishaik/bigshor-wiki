@@ -16,7 +16,7 @@ function bsw_reader_parts($rendered) {
     foreach (array('bsw45-lead-summary','bsw-page-tools','bsw45-section-navigation','bsw45-knowledge-navigation','bsw-google-source') as $class) {
         foreach ($xp->query('.//*['.$has($class).']',$root) as $node) $node->parentNode->removeChild($node);
     }
-    $lead = $xp->query('.//*['.$has('bsw45-preamble').']/p[normalize-space(.)!=""]',$root)->item(0);
+    $lead = $xp->query('.//*['.$has('bsw45-preamble').']/p[normalize-space(.)!="" and not('.$has('bsw-protected-notice').')]',$root)->item(0);
     if ($lead) {
         $parts['lead'] = $doc->saveHTML($lead);
         $lead->parentNode->removeChild($lead);
