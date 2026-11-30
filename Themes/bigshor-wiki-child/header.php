@@ -80,6 +80,7 @@ if ( ! function_exists('has_site_icon') || ! has_site_icon() ) {
       <li><a href="<?php echo esc_url(home_url('/contributor-guide/')); ?>">Contribute</a></li>
       <li><a href="<?php echo esc_url(home_url('/recent-changes/')); ?>">Recent changes</a></li>
       <li><a href="<?php echo esc_url(home_url('/help-center/')); ?>">Help</a></li>
+      <?php if (is_singular('wiki_article')): ?><li><a href="<?php echo esc_url(home_url('/wiki-languages/')); ?>">Languages</a></li><?php endif; ?>
     </ul></div>
   </aside>
   <div class="mw-main-column">

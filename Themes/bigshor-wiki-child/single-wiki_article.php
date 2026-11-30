@@ -12,7 +12,11 @@ while (have_posts()) : the_post();
     $snapshot = isset($_GET['wiki_revision']);
     $reader = !$talk && !$history && !$edit && !$snapshot;
     $rev_id = $reader ? bsw_published_revision(get_post()) : 0;
+$parts = $reader && !post_password_required() ? bsw_reader_parts(apply_filters('the_content',get_the_content())) : array();
 ?>
+<div class="wiki-vector-shell">
+<?php if (!empty($parts['contents'])): ?><aside class="wiki-vector-toc" aria-label="Article contents"><?php echo $parts['contents']; ?></aside><?php endif; ?>
+<div class="wiki-vector-paper">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a> › <a href="<?php echo esc_url(get_post_type_archive_link('wiki_article')); ?>">Articles</a> › <?php $topics = get_the_terms($id,'wiki_topic');
 if ($topics && !is_wp_error($topics)) {
     usort($topics,static function($a,$b){return $a->count <=> $b->count ?: $a->term_id <=> $b->term_id;});
@@ -20,11 +24,7 @@ if ($topics && !is_wp_error($topics)) {
     if (!is_wp_error($topic_url)) echo '<a href="'.esc_url($topic_url).'">'.esc_html($topics[0]->name).'</a> › ';
 } the_title(); ?></nav>
 <h1 id="article-title" tabindex="-1" class="page-title"><?php the_title(); ?></h1>
-<?php if (post_password_required()) { echo get_the_password_form(); continue; }
-$parts = $reader ? bsw_reader_parts(apply_filters('the_content',get_the_content())) : array('lead'=>'','body'=>'');
-if ($parts['lead']) echo '<div class="wiki-reading-lead">'.$parts['lead'].'</div>';
-?>
-<?php if (!$snapshot): ?><p class="wiki-updated">Last updated <time datetime="<?php echo esc_attr(get_the_modified_date('c')); ?>"><?php echo esc_html(get_the_modified_date()); ?></time></p><?php endif; ?>
+<?php if (post_password_required()) { echo get_the_password_form(); echo '</div></div>'; continue; } ?>
 <nav class="wiki-reading-actions" aria-label="Article tools">
 <a href="<?php echo esc_url($url); ?>" <?php if($reader) echo 'aria-current="page"'; ?>>Read</a>
 <a href="<?php echo esc_url(add_query_arg('reader_view','talk',$url)); ?>" <?php if($talk) echo 'aria-current="page"'; ?>>Discussion</a>
@@ -44,7 +44,7 @@ if (bsw_revision_available($r,get_post()) && get_metadata('post',$r->ID,'_bsw_pu
 elseif ($history):
     require __DIR__.'/revision-history.php';
 elseif ($edit): the_content(); else: ?>
-<article id="article-content" class="article-body bsw-article-content wiki-reading-body" aria-labelledby="article-title"><?php echo $parts['contents'] ?? ''; bsw_geography_panel(get_post(),strpos($parts['body'],'wiki-infobox')!==false || strpos($parts['body'],'bsw45-infobox')!==false); echo $parts['body']; wp_link_pages(); ?></article>
+<article id="article-content" class="article-body bsw-article-content wiki-reading-body" aria-labelledby="article-title"><?php echo $parts['infobox'] ?? ''; bsw_geography_panel(get_post(),!empty($parts['infobox']) || strpos($parts['body'],'wiki-infobox')!==false || strpos($parts['body'],'bsw45-infobox')!==false); if (!empty($parts['lead'])) echo '<div class="wiki-reading-lead">'.$parts['lead'].'</div>'; echo $parts['body']; wp_link_pages(); ?></article>
 <?php $terms=get_the_term_list($id,'wiki_topic','',' · '); if($terms && !is_wp_error($terms)) echo '<p class="wiki-reader-topics">Topics · '.wp_kses_post($terms).'</p>'; ?>
 <?php $cite_url = $rev_id ? add_query_arg('wiki_revision',$rev_id,$url) : $url;
 $citation = get_the_title().'. BIGSHOR Wiki. Updated '.get_the_modified_date().'. '.$cite_url; ?>
@@ -61,4 +61,7 @@ if (count($records)===1): $record=$records[0]; ?>
 $context_fields = '<label for="wiki-correction-section">Article section (optional)</label><input type="text" id="wiki-correction-section" name="wiki_section" maxlength="250" value="'.esc_attr(bsw_filter_value('section_note')).'"><input type="hidden" name="wiki_report_revision" value="'.(int)$rev_id.'">';
 echo str_replace('<label for="bsw-correction-message">',$context_fields.'<label for="bsw-correction-message">',$form); ?></details><?php endif; ?>
 <?php if (!empty($parts['contents'])): ?><p class="wiki-top-link"><a href="#article-title">Back to top ↑</a></p><?php endif; ?>
-<?php endif; endwhile; get_footer(); ?>
+<?php endif; ?>
+<?php if (!$snapshot): ?><p class="wiki-updated">Last updated <time datetime="<?php echo esc_attr(get_the_modified_date('c')); ?>"><?php echo esc_html(get_the_modified_date()); ?></time></p><?php endif; ?>
+</div><aside class="wiki-vector-appearance" aria-label="Reading appearance"></aside></div>
+<?php endwhile; get_footer(); ?>

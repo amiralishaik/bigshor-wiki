@@ -102,6 +102,13 @@ function bsw_reader_parts($rendered) {
             break;
         }
     }
+    $infobox = $xp->query('.//*['.$has('wiki-infobox').' or '.$has('bsw45-infobox').']',$root)->item(0);
+    if ($infobox) {
+        $parts['infobox'] = $doc->saveHTML($infobox);
+        $infobox->parentNode->removeChild($infobox);
+    }
+    $status = $xp->query('.//*['.$has('bsw-v13-quality').']',$root)->item(0);
+    if ($status) $root->appendChild($status);
     foreach ($root->childNodes as $child) $parts['body'] .= $doc->saveHTML($child);
     return $parts;
 }

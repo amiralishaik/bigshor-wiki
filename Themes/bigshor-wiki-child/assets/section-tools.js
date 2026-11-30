@@ -135,3 +135,26 @@
         });
     }
 })();
+
+(() => {
+    const rail = document.querySelector('.wiki-vector-appearance');
+    const panel = document.getElementById('mw-appearance-panel');
+    const toggle = document.querySelector('.mw-appearance-toggle');
+    if (!rail || !panel || !toggle) return;
+    const toggleHome = document.createComment('Appearance control');
+    const panelHome = document.createComment('Appearance panel');
+    toggle.before(toggleHome);
+    panel.before(panelHome);
+    const wide = matchMedia('(min-width: 1280px)');
+    function place() {
+        if (wide.matches) rail.append(toggle,panel);
+        else {
+            toggleHome.after(toggle);
+            panelHome.after(panel);
+        }
+        toggle.setAttribute('aria-expanded',String(wide.matches));
+        panel.hidden = !wide.matches;
+    }
+    place();
+    wide.addEventListener('change',place);
+})();
