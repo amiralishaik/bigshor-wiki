@@ -29,6 +29,14 @@ if ( ! function_exists('has_site_icon') || ! has_site_icon() ) {
       <span><strong><?php echo esc_html($bs['brand_name']); ?></strong><small>THE FREE KNOWLEDGE ENCYCLOPEDIA</small></span>
     </a>
     <?php if (!is_front_page()) : ?><div class="mw-search"><?php get_search_form(); ?></div><?php endif; ?>
+    <?php if (is_singular('wiki_article')) : ?>
+    <div class="wiki-phone-header">
+      <details><summary aria-label="Search BIGSHOR Wiki" title="Search"><?php echo bsw_reader_symbol('search'); ?></summary>
+        <form action="<?php echo esc_url(home_url('/')); ?>" role="search"><input type="search" name="s" aria-label="Search articles" placeholder="Search BIGSHOR Wiki"><button>Search</button></form>
+      </details>
+      <details><summary aria-label="Account menu" title="Account"><?php echo bsw_reader_symbol('admin-users'); ?>⌄</summary><div><?php get_template_part('account-links'); ?><button type="button" data-phone-appearance>Reading appearance</button><details><summary>Saved articles</summary><div data-saved-list></div></details></div></details>
+    </div>
+    <?php endif; ?>
     <div class="mw-header-actions">
       <a class="mw-header-language" href="<?php echo esc_url(home_url('/wiki-languages/')); ?>" aria-label="Browse languages">Languages</a>
       <button class="mw-appearance-toggle" aria-label="Reading appearance" type="button" aria-expanded="false" aria-controls="mw-appearance-panel">

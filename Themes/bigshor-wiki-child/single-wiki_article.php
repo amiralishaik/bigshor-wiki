@@ -25,15 +25,24 @@ if ($topics && !is_wp_error($topics)) {
 } the_title(); ?></nav>
 <h1 id="article-title" tabindex="-1" class="page-title"><?php the_title(); ?></h1>
 <?php if (post_password_required()) { echo get_the_password_form(); echo '</div></div>'; continue; } ?>
-<nav class="wiki-reading-actions" aria-label="Article tools">
+<nav class="wiki-reading-actions <?php if ($reader) echo 'wiki-has-phone-tools'; ?>" aria-label="Article tools">
 <a href="<?php echo esc_url($url); ?>" <?php if($reader) echo 'aria-current="page"'; ?>>Article</a>
 <a href="<?php echo esc_url(add_query_arg('reader_view','talk',$url)); ?>" <?php if($talk) echo 'aria-current="page"'; ?>>Talk</a>
 <a class="wiki-read-tab" href="<?php echo esc_url($url); ?>" <?php if($reader) echo 'aria-current="page"'; ?>>Read</a>
 <?php if(current_user_can('edit_post',$id)): ?><a href="<?php echo esc_url(add_query_arg('bsw_edit',$id,$url)); ?>">Edit</a><?php endif; ?>
 <a href="<?php echo esc_url(add_query_arg('reader_view','history',$url)); ?>" <?php if($history) echo 'aria-current="page"'; ?>>View history</a>
 <?php if ($reader && !empty($parts['references'])): ?><a href="#<?php echo esc_attr($parts['references']); ?>">References</a><?php endif; ?>
-<?php if ($reader): ?><details><summary>Tools</summary><div class="wiki-tools-list">
-<a href="#wiki-citation">Cite this page</a><button type="button" data-wiki-copy="<?php echo esc_attr($url); ?>" hidden>Copy article link</button><?php if($rev_id): ?> <a href="<?php echo esc_url(add_query_arg('wiki_revision',$rev_id,$url)); ?>">Revision link</a><?php endif; ?><button type="button" data-bsw-print>Print / Save PDF</button><a href="<?php echo esc_url(add_query_arg('reader_panel','info',$url)); ?>#wiki-page-info" data-reader-panel="wiki-page-info">Page information</a>
+<?php if ($reader): ?>
+<div class="wiki-phone-toolbar" aria-label="Reading actions">
+<a href="<?php echo esc_url(home_url('/wiki-languages/')); ?>" aria-label="Languages" title="Languages"><?php echo bsw_reader_symbol('translation'); ?></a>
+<button type="button" data-bsw-print aria-label="Print or save PDF" title="Print or save PDF"><?php echo bsw_reader_symbol('download'); ?></button>
+<button type="button" data-phone-save aria-label="Save on this device" aria-pressed="false" title="Save on this device"><?php echo bsw_reader_symbol('bookmark'); ?></button>
+<a href="<?php echo esc_url(current_user_can('edit_post',$id) ? add_query_arg('bsw_edit',$id,$url) : (shortcode_exists('bigshor_correction_form') ? '#wiki-correction' : home_url('/contribute/'))); ?>" aria-label="Edit or suggest a correction" title="Edit or suggest a correction"><?php echo bsw_reader_symbol('edit'); ?></a>
+<button type="button" data-phone-share aria-label="Share article" title="Share article"><?php echo bsw_reader_symbol('share-alt2'); ?></button>
+</div>
+<?php endif; ?>
+<?php if ($reader): ?><details class="wiki-more-tools"><summary aria-label="Article tools">Tools</summary><div class="wiki-tools-list">
+<a class="wiki-phone-extra" href="<?php echo esc_url(add_query_arg('reader_view','history',$url)); ?>">View history</a><?php if (!empty($parts['references'])): ?><a class="wiki-phone-extra" href="#<?php echo esc_attr($parts['references']); ?>">References</a><?php endif; ?><a href="#wiki-citation">Cite this page</a><button type="button" data-wiki-copy="<?php echo esc_attr($url); ?>" hidden>Copy article link</button><?php if($rev_id): ?> <a href="<?php echo esc_url(add_query_arg('wiki_revision',$rev_id,$url)); ?>">Revision link</a><?php endif; ?><button type="button" data-bsw-print>Print / Save PDF</button><a href="<?php echo esc_url(add_query_arg('reader_panel','info',$url)); ?>#wiki-page-info" data-reader-panel="wiki-page-info">Page information</a>
 <?php if (shortcode_exists('bigshor_correction_form')): ?><a href="<?php echo esc_url(add_query_arg('reader_panel','correction',$url)); ?>#wiki-correction" data-reader-panel="wiki-correction">Suggest a correction</a><?php endif; ?>
 </div></details><?php endif; ?></nav>
 <?php if ($talk): ?><section id="comments"><?php if(shortcode_exists('bigshor_wiki_discussion')) echo do_shortcode('[bigshor_wiki_discussion]'); else comments_template(); ?></section>
@@ -63,6 +72,6 @@ $context_fields = '<label for="wiki-correction-section">Article section (optiona
 echo str_replace('<label for="bsw-correction-message">',$context_fields.'<label for="bsw-correction-message">',$form); ?></details><?php endif; ?>
 <?php if (!empty($parts['contents'])): ?><p class="wiki-top-link"><a href="#article-title">Back to top ↑</a></p><?php endif; ?>
 <?php endif; ?>
-<?php if (!$snapshot): ?><p class="wiki-updated">Last updated <time datetime="<?php echo esc_attr(get_the_modified_date('c')); ?>"><?php echo esc_html(get_the_modified_date()); ?></time></p><?php endif; ?>
+<?php if (!$snapshot): ?><p class="wiki-updated"><a href="<?php echo esc_url(add_query_arg('reader_view','history',$url)); ?>">Last updated <time datetime="<?php echo esc_attr(get_the_modified_date('c')); ?>"><?php echo esc_html(get_the_modified_date()); ?></time> ›</a></p><?php endif; ?>
 </div><aside class="wiki-vector-appearance" aria-label="Reading appearance"></aside></div>
 <?php endwhile; get_footer(); ?>

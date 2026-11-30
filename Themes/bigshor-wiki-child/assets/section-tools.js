@@ -168,3 +168,76 @@ document.addEventListener('keydown', event => {
         close.click();
     }
 }, true);
+
+(() => {
+    const tools = document.querySelector('.wiki-more-tools .wiki-tools-list');
+    const toc = document.querySelector('.wiki-vector-toc .wiki-contents');
+    const home = toc?.parentElement;
+    const phone = matchMedia('(max-width:650px)');
+    function placeContents() {
+        if (toc && tools) (phone.matches ? tools : home).append(toc);
+    }
+    placeContents();
+    phone.addEventListener('change', placeContents);
+    const menus = [...document.querySelectorAll('.wiki-phone-header > details')];
+    menus.forEach(menu => menu.addEventListener('toggle', () => {
+        if (!menu.open) return;
+        menus.filter(other => other !== menu).forEach(other => other.open = false);
+        menu.querySelector('input')?.focus();
+    }));
+    document.addEventListener('click', e => menus.forEach(menu => {
+        if (!menu.contains(e.target)) menu.open = false;
+    }));
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') menus.filter(menu => menu.open).forEach(menu => {
+            menu.open = false;
+            menu.querySelector('summary').focus();
+        });
+    });
+    document.querySelector('[data-phone-appearance]')?.addEventListener('click', e => {
+        e.target.closest('details').open = false;
+        document.querySelector('.mw-appearance-toggle').click();
+        document.querySelector('#mw-appearance-panel button')?.focus();
+    });
+    const save = document.querySelector('[data-phone-save]');
+    const status = document.getElementById('wiki-copy-status');
+    const prefix = 'bsw-saved:';
+    const key = prefix + location.pathname;
+    const list = document.querySelector('[data-saved-list]');
+    function renderSaved() {
+        if (!list) return;
+        list.replaceChildren();
+        for (const item of Object.keys(localStorage).filter(k => k.startsWith(prefix + '/wiki/'))) {
+            const link = document.createElement('a');
+            link.href = location.origin + item.slice(prefix.length);
+            link.textContent = localStorage.getItem(item);
+            list.append(link);
+        }
+        if (!list.childElementCount) list.textContent = 'No saved articles.';
+    }
+    list?.parentElement.addEventListener('toggle', () => {try {renderSaved();} catch {list.textContent='Device storage unavailable.';}});
+
+    function saved(value) {
+        save.setAttribute('aria-pressed',String(value));
+        save.title = save.ariaLabel = value ? 'Remove saved article' : 'Save on this device';
+    }
+    if (save) {
+        try {saved(localStorage.getItem(key) !== null);} catch {save.hidden = true;}
+        save.onclick = () => {
+            const value = save.getAttribute('aria-pressed') !== 'true';
+            try {
+                if (value) localStorage.setItem(key,document.querySelector('#article-title').textContent.trim()); else localStorage.removeItem(key);
+                saved(value);
+                if (status) status.textContent = value ? 'Article saved on this device.' : 'Saved article removed.';
+            } catch {if (status) status.textContent = 'Saving is unavailable on this device.';}
+        };
+    }
+    document.querySelector('[data-phone-share]')?.addEventListener('click', async () => {
+        const url = document.querySelector('link[rel=canonical]')?.href || location.href;
+        if (navigator.share) {
+            try {await navigator.share({title:document.title,url});return;} catch(e) {if(e.name === 'AbortError') return;}
+        }
+        try {await navigator.clipboard.writeText(url);if(status) status.textContent='Article link copied.';}
+        catch {window.prompt('Copy article link',url);}
+    });
+})();

@@ -126,6 +126,10 @@ function bsw_reader_parts($rendered) {
             $field->appendChild($value);
             $row->parentNode->replaceChild($field,$row);
         }
+        $media = $xp->query('.//*['.$has('bsw45-preamble').']/figure[figcaption and img]',$root)->item(0);
+        if ($media && $box && has_term('Companies','wiki_topic',get_the_ID()) && preg_match('/headquarters/i',$media->textContent)) {
+            $box->parentNode->insertBefore($media,$box);
+        }
         $parts['infobox'] = $doc->saveHTML($infobox);
         $infobox->parentNode->removeChild($infobox);
     }
@@ -201,6 +205,13 @@ function bsw_reader_related($id,$raw) {
     }
     if (!$items) return;
     echo '<section class="bsw-related-section"><h2>Related articles</h2><ul>';
-    foreach ($items as $other) echo '<li><a href="'.esc_url(get_permalink($other)).'">'.esc_html(get_the_title($other)).'</a></li>';
+    foreach ($items as $other) {
+        $thumb = get_the_post_thumbnail($other,'thumbnail',array('alt'=>'','loading'=>'lazy'));
+        $topics = get_the_terms($other,'wiki_topic');
+        $caption = $other->post_excerpt ?: (($topics && !is_wp_error($topics)) ? $topics[0]->name : '');
+        echo '<li><a href="'.esc_url(get_permalink($other)).'"><span class="wiki-related-thumb">'.($thumb ?: bsw_reader_symbol('format-image')).'</span><span>'.esc_html(get_the_title($other));
+        if ($caption) echo '<small>'.esc_html(wp_trim_words(wp_strip_all_tags($caption),12)).'</small>';
+        echo '</span></a></li>';
+    }
     echo '</ul></section>';
 }

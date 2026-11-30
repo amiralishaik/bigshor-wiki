@@ -5,7 +5,7 @@ Description: Premium BIGSHOR brand layer for the BIGSHOR Wiki parent theme.
 Author: BIGSHOR
 Author URI: https://bigshor.com/
 Template: bigshor-wiki-parent
-Version: 23.17.0
+Version: 23.18.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: bigshor-wiki-child
@@ -1146,4 +1146,60 @@ body.single-wiki_article nav.mw-primary-navigation {display:none}
 @media (min-width:901px) and (max-width:1119px) {
     .single-wiki_article .wiki-vector-shell {max-width:58rem;margin-inline:auto}
     .single-wiki_article .wiki-vector-toc {position:static;max-height:none}
+}
+.wiki-phone-header,.wiki-phone-toolbar,.wiki-related-thumb,.bsw-related-section li small,.wiki-tools-list .wiki-phone-extra {display:none}
+@media(max-width:650px){
+ body.single-wiki_article .mw-header {background:#eaecf0;border-bottom:1px solid #c8ccd1}
+ body.single-wiki_article .mw-header-inner {grid-template-columns:44px minmax(0,1fr) auto;min-height:54px;padding:0 12px;gap:4px}
+ body.single-wiki_article .mw-header-inner .mw-search,body.single-wiki_article .mw-header-actions {display:none}
+ body.single-wiki_article .mw-brand strong {font:small-caps 1.32rem/1 Georgia,serif}
+ .wiki-phone-header {display:flex;grid-column:3;grid-row:1}
+ .wiki-phone-header summary,.wiki-phone-toolbar :is(button,a) {display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;list-style:none;cursor:pointer}
+ .wiki-phone-header summary::-webkit-details-marker {display:none}
+ .wiki-phone-header > details[open]>:not(summary) {display:grid;gap:.65rem;position:absolute;z-index:60;inset-inline:12px;top:100%;padding:12px;background:var(--paper,#fff);border:1px solid #a2a9b1;box-shadow:0 3px 8px #0002}
+ .wiki-phone-header > details[open]>form {grid-template-columns:minmax(0,1fr) auto}
+ .wiki-phone-header input {min-width:0}
+ body.single-wiki_article .mw-site-layout {padding-inline:16px}
+ body.single-wiki_article .wiki-vector-shell>.wiki-vector-toc:empty {display:none}
+ body.single-wiki_article #main-content #article-title {border:0;margin:18px 0 8px;font-size:1.9rem}
+ .single-wiki_article .wiki-has-phone-tools {display:grid;grid-template-columns:auto auto minmax(0,1fr) 44px;gap:0 .85rem;margin-bottom:10px}
+ .single-wiki_article .wiki-has-phone-tools>a:nth-child(n+3) {display:none}
+ .single-wiki_article .wiki-has-phone-tools>a:nth-child(-n+2) {grid-row:1;font-weight:600;color:inherit}
+ .wiki-phone-toolbar {grid-column:1/-1;grid-row:2;display:flex;align-items:center;border-top:1px solid #c8ccd1;padding-inline-end:44px;min-height:48px}
+ .wiki-phone-toolbar>:first-child {margin-inline-end:auto}
+ .single-wiki_article .wiki-reading-actions .wiki-phone-toolbar :is(button,a) {color:inherit;border:0!important;background:transparent;box-shadow:none}
+ .single-wiki_article .wiki-reading-actions .wiki-phone-toolbar [aria-pressed=true] {color:#36c}
+
+ .single-wiki_article .wiki-more-tools {grid-column:4;grid-row:2}
+ .single-wiki_article .wiki-more-tools>summary {font-size:0;text-align:center;list-style:none;min-height:44px;align-content:center;padding:0}
+ .wiki-more-tools>summary::after {content:'•••';font-size:15px}
+ .wiki-tools-list .wiki-phone-extra {display:block}
+ .single-wiki_article .wiki-reading-body .wiki-infobox {width:100%;max-width:100%;float:none;margin:0 0 1rem;background:#f8f9fa;color:#202122;border:1px solid #c8ccd1;border-radius:0}
+ .single-wiki_article .wiki-reading-body:has(>.wiki-reading-lead) {display:flex;flex-direction:column}
+ .single-wiki_article .wiki-reading-body>.wiki-reading-lead {order:-1}
+ .single-wiki_article .wiki-infobox .wiki-infobox-title {background:transparent;font-size:1.12rem;padding:.55rem;border-bottom:1px solid #c8ccd1}
+ .single-wiki_article .wiki-infobox .wiki-infobox-body {padding:0 4px}
+ .single-wiki_article .wiki-infobox .wiki-infobox-body dl {grid-template-columns:48% minmax(0,1fr);gap:0;margin:0}
+ .single-wiki_article .wiki-infobox-body :is(dt,dd) {padding:.5rem .45rem;border-top:1px solid #d8dadd;line-height:1.45}
+ .single-wiki_article .wiki-infobox figure {width:100%;box-sizing:border-box;margin:0;text-align:center;padding:.5rem;border-top:1px solid #d8dadd}
+ .wiki-infobox figure img {width:auto;max-width:90%;height:auto}
+ .single-wiki_article .wiki-infobox-logo img {width:55%!important}
+ .single-wiki_article .wiki-reading-body .bsw45-sections h2 {padding-block:.55em;border-bottom:1px solid #c8ccd1}
+ .single-wiki_article .wiki-vector-paper>.wiki-updated {order:5;padding:.85rem;background:#eaecf0}
+ .single-wiki_article .wiki-vector-paper>.bsw-related-section {order:6;background:#eaecf0;padding:1rem}
+ .single-wiki_article .bsw-related-section h2 {font:normal .85rem/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+ .single-wiki_article .bsw-related-section ul {display:grid;gap:.5rem;padding:0;list-style:none}
+ .single-wiki_article .bsw-related-section li a {display:flex;align-items:center;gap:.7rem;background:#fff;color:#202122;padding:.7rem;border:1px solid #a2a9b1;font-weight:600;text-decoration:none}
+ .wiki-related-thumb {display:grid;place-items:center;flex:0 0 48px;height:48px;background:#f8f9fa;color:#72777d}
+ .wiki-related-thumb img {width:48px;height:48px;object-fit:cover}
+ .bsw-related-section li small {display:block;font-size:.9em;font-weight:400}
+ .single-wiki_article .mw-site-footer {background:#eaecf0;margin-top:0}
+}
+
+.wiki-phone-header [data-saved-list] a {display:block;padding:.4rem}
+
+@media(max-width:650px){
+ body.single-wiki_article .mw-header .mw-sidebar-toggle,body.single-wiki_article #main-content .wiki-phone-toolbar button {background:transparent!important;border:0!important;box-shadow:none!important}
+ .wiki-phone-header svg,.wiki-phone-toolbar svg {display:block;color:#54595d}
+ .wiki-phone-toolbar button[aria-pressed=true] svg {fill:#36c;color:#36c}
 }
