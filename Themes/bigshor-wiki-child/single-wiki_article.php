@@ -50,11 +50,12 @@ elseif ($edit): the_content(); else: ?>
 $citation = get_the_title().'. BIGSHOR Wiki. Updated '.get_the_modified_date().'. '.$cite_url; ?>
 <section id="wiki-citation"><h2>Cite this page</h2><p><?php echo esc_html(get_the_title().'. BIGSHOR Wiki. Updated '.get_the_modified_date().'. '); ?><a href="<?php echo esc_url($cite_url); ?>"><?php echo $rev_id ? 'Saved revision '.(int)$rev_id : esc_html($url); ?></a></p><button type="button" data-wiki-copy="<?php echo esc_attr($citation); ?>" hidden>Copy citation</button></section>
 <p class="screen-reader-text" role="status" id="wiki-copy-status"></p>
-<?php $record = get_page_by_path(get_post_field('post_name',$id),OBJECT,'bsw_knowledge_entity');
-if ($record && $record->post_status === 'publish' && !$record->post_password && $record->post_title === get_post_field('post_title',$id)): ?>
+<?php $records=get_posts(array('post_type'=>'bsw_knowledge_entity','post_status'=>'publish','has_password'=>false,'numberposts'=>2,'meta_key'=>'_bsw_reader_article_id','meta_value'=>$id));
+if (count($records)===1): $record=$records[0]; ?>
 <p class="wiki-directory-record"><a href="<?php echo esc_url(get_permalink($record)); ?>">View the directory record for <?php the_title(); ?></a></p>
 <?php endif; ?>
 <?php bsw_reader_related($id,get_post_field('post_content',$id)); ?>
+<?php if (!empty($topic_url) && !is_wp_error($topic_url)): ?><p><a href="<?php echo esc_url($topic_url); ?>">Browse all <?php echo esc_html($topics[0]->name); ?></a></p><?php endif; ?>
 <details id="wiki-page-info" <?php if (bsw_filter_value('reader_panel') === 'info') echo 'open'; ?>><summary>Page information</summary><p>First published <?php echo esc_html(get_the_date()); ?> · By <?php the_author_posts_link(); ?></p></details>
 <?php if (shortcode_exists('bigshor_correction_form')): ?><details id="wiki-correction" <?php if(bsw_filter_value('reader_panel') === 'correction' || isset($_GET['bsw_correction']) || bsw_filter_value('section_note')) echo 'open'; ?>><summary>Suggest a correction</summary><?php $form = do_shortcode('[bigshor_correction_form post_id="'.$id.'"]');
 $context_fields = '<label for="wiki-correction-section">Article section (optional)</label><input type="text" id="wiki-correction-section" name="wiki_section" maxlength="250" value="'.esc_attr(bsw_filter_value('section_note')).'"><input type="hidden" name="wiki_report_revision" value="'.(int)$rev_id.'">';

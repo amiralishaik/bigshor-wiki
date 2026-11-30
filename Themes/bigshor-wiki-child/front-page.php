@@ -38,7 +38,7 @@ $popular = new WP_Query(array('post_type'=>'wiki_article','post_status'=>'publis
       ++$shown;
       $link = get_term_link($topic);
       if (is_wp_error($link)) continue; ?>
-   <li><a href="<?php echo esc_url($link); ?>"><span><?php echo esc_html($topic->name); ?></span><small><?php echo esc_html(number_format_i18n($topic->count)); ?><span class="screen-reader-text"> articles</span></small></a><?php $sub = $by_slug[$children[$topic->slug] ?? ''] ?? null;
+   <li><a href="<?php echo esc_url($link); ?>"><span><?php echo esc_html($topic->name); ?></span><small><?php echo esc_html(number_format_i18n(bsw_public_topic_total($topic))); ?><span class="screen-reader-text"> articles</span></small></a><?php $sub = $by_slug[$children[$topic->slug] ?? ''] ?? null;
    if ($sub && !is_wp_error($sub_url = get_term_link($sub))) : ?><a class="wiki-subtopic" href="<?php echo esc_url($sub_url); ?>"><?php echo esc_html($sub->name); ?></a><?php endif; ?></li>
   <?php endforeach; ?></ul>
   <a class="wiki-all-topics" href="<?php echo esc_url(home_url('/browse-topics/')); ?>">View all topics <span aria-hidden="true">→</span></a>

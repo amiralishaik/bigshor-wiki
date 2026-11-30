@@ -47,3 +47,91 @@
         panel.scrollIntoView({block:'center'});
     });
 })();
+
+(() => {
+    const contents = document.querySelector('.wiki-contents');
+    if (contents) {
+        const summary = contents.querySelector('summary');
+        const current = document.createElement('span');
+        current.className = 'wiki-current-section';
+        summary.append(current);
+        const links = [...contents.querySelectorAll('a[href^="#"]')].map(link => ({
+            link, heading: document.getElementById(link.hash.slice(1))
+        })).filter(item => item.heading);
+        let previous;
+        let scheduled = false;
+        function mark() {
+            scheduled = false;
+            const active = links.filter(item => item.heading.getBoundingClientRect().top <= 100).pop();
+            if (active === previous) return;
+            previous?.link.removeAttribute('aria-current');
+            active?.link.setAttribute('aria-current','location');
+            current.textContent = active ? ' · ' + active.link.textContent.trim() : '';
+            previous = active;
+        }
+        function schedule() {
+            if (!scheduled) { scheduled = true; requestAnimationFrame(mark); }
+        }
+        window.addEventListener('scroll',schedule,{passive:true});
+        window.addEventListener('resize',schedule);
+        mark();
+    }
+    const body = document.querySelector('#article-content');
+    if (!body) return;
+    const markers = document.querySelectorAll('.wiki-reading-lead sup a[href^="#"], #article-content sup a[href^="#"]');
+    let openPreview;
+    const close = () => {openPreview?.remove();openPreview = null;};
+    function styleReference(note) {
+        if (note.classList.contains('wiki-source-entry')) return;
+        note.classList.add('wiki-source-entry');
+        const source = note.querySelector('a[href^="https://"],a[href^="http://"]');
+        if (source) {
+            source.classList.add('wiki-source-title');
+            if (source.parentNode===note) note.prepend(source,document.createTextNode(' '));
+        }
+        for (const back of note.querySelectorAll('a[href^="#"]')) {
+            if (/↑|return|back/i.test(back.textContent+' '+(back.getAttribute('aria-label')||''))) note.append(' ',back);
+        }
+    }
+    const references = document.querySelector('.wiki-reading-actions a[href^="#"][href*="reference"],.wiki-reading-actions a[href^="#"][href*="source"]');
+    let next = references && document.getElementById(references.hash.slice(1))?.nextElementSibling;
+    while (next && !/^H[12]$/.test(next.tagName)) {
+        if (next.matches('ol,ul')) [...next.children].forEach(styleReference);
+        next = next.nextElementSibling;
+    }
+    for (const marker of markers) {
+        const note = document.getElementById(marker.hash.slice(1));
+        if (!note || !body.contains(note)) continue;
+        styleReference(note);
+        marker.addEventListener('click',event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            close();
+            const preview = document.createElement('div');
+            preview.className='wiki-note-preview';
+            preview.setAttribute('role','dialog');
+            preview.setAttribute('aria-label','Source for '+marker.textContent);
+            const description = document.createElement('p');
+            const copy = note.cloneNode(true);
+            copy.querySelectorAll('a[href^="#"]').forEach(a=>a.remove());
+            description.textContent=copy.textContent.trim();
+            preview.append(description);
+            const source = note.querySelector('a[href^="https://"],a[href^="http://"]');
+            if (source) {
+                const open = document.createElement('a');
+                open.href=source.href;open.textContent='Open source';
+                preview.append(open,' ');
+            }
+            const back=document.createElement('button');
+            back.type='button';back.textContent='Back to passage';
+            function restore(){close();marker.focus();}
+            back.addEventListener('click',restore);
+            preview.addEventListener('keydown',e=>{if(e.key==='Escape') restore();});
+            preview.addEventListener('focusout',e=>{if(e.relatedTarget && !preview.contains(e.relatedTarget)) close();});
+            preview.append(back);
+            const block=marker.closest('p,li,blockquote') || marker.parentElement;
+            block.after(preview);
+            openPreview=preview;back.focus();
+        });
+    }
+})();

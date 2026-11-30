@@ -116,3 +116,6 @@ add_filter('wp_insert_post_data', static function ($data,$postarr) {
     $data['post_content'] .= wp_slash("\n\n".$context);
     return $data;
 },10,2);
+
+require_once __DIR__.'/article-links.php';
+require_once __DIR__.'/report-outcomes.php';
