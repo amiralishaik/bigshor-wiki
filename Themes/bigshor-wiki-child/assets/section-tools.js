@@ -158,3 +158,48 @@
     place();
     wide.addEventListener('change',place);
 })();
+
+(() => {
+    const small = matchMedia('(max-width: 650px)');
+    const groups = [];
+    const headings = document.querySelectorAll('.wiki-reading-body .bsw45-sections > h2[id]');
+    for (const heading of headings) {
+        const content = document.createElement('div');
+        content.className = 'wiki-section-panel';
+        content.id = heading.id + '-panel';
+        const menu = heading.nextElementSibling;
+        const start = menu?.matches('.wiki-section-menu') ? menu : heading;
+        start.after(content);
+        while (content.nextSibling && content.nextSibling.nodeName !== 'H2') content.append(content.nextSibling);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'wiki-heading-toggle';
+        button.setAttribute('aria-controls',content.id);
+        button.setAttribute('aria-label','Toggle '+heading.textContent.trim());
+        heading.prepend(button);
+        function expand(open) {
+            button.setAttribute('aria-expanded',String(open));
+            content.hidden = !open;
+        }
+        button.addEventListener('click',()=>expand(content.hidden));
+        groups.push({heading,content,button,expand});
+    }
+    function reveal(hash) {
+        if (!hash || !small.matches) return;
+        let id;
+        try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+        const target = document.getElementById(id);
+        for (const group of groups) if (group.heading===target || group.content.contains(target)) group.expand(true);
+    }
+    function sync() {
+        groups.forEach(group => group.expand(!small.matches));
+        reveal(location.hash);
+    }
+    document.addEventListener('click',event=>{
+        const link=event.target.closest('a[href^="#"]');
+        if (link) reveal(link.hash);
+    });
+    window.addEventListener('hashchange',()=>reveal(location.hash));
+    small.addEventListener('change',sync);
+    sync();
+})();

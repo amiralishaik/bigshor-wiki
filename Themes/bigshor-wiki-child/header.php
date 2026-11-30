@@ -18,6 +18,7 @@ if ( ! function_exists('has_site_icon') || ! has_site_icon() ) {
 <?php $bs = bsw_theme_get_settings(); ?>
 <header class="mw-header">
   <div class="mw-header-inner">
+    <?php if (is_singular('wiki_article')): ?><details class="wiki-header-menu"><summary aria-label="Main menu">☰</summary><nav aria-label="Main menu"><?php bsw_discovery_navigation(); ?></nav></details><?php endif; ?>
     <button class="mw-sidebar-toggle" type="button" aria-expanded="false" aria-controls="mw-sidebar"><span aria-hidden="true">☰</span> <span>Main menu</span></button>
     <a class="mw-brand" href="<?php echo esc_url(home_url('/')); ?>" aria-label="<?php echo esc_attr($bs['brand_name']); ?> home">
       <picture class="mw-brand-mark">

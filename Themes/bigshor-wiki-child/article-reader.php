@@ -69,7 +69,13 @@ function bsw_reader_parts($rendered) {
         $details->setAttribute('class','wiki-contents');
         $details->appendChild($doc->createElement('summary','Contents'));
         $list = $xp->query('.//ol',$toc)->item(0);
-        if ($list) $details->appendChild($list);
+        if ($list) {
+            $top = $doc->createElement('a','(Top)');
+            $top->setAttribute('href','#article-title');
+            $top->setAttribute('class','wiki-contents-top');
+            $details->appendChild($top);
+            $details->appendChild($list);
+        }
         $parts['contents'] = $doc->saveHTML($details);
         $toc->parentNode->removeChild($toc);
     }
@@ -104,6 +110,22 @@ function bsw_reader_parts($rendered) {
     }
     $infobox = $xp->query('.//*['.$has('wiki-infobox').' or '.$has('bsw45-infobox').']',$root)->item(0);
     if ($infobox) {
+        $title = $xp->query('.//*['.$has('wiki-infobox-title').']',$infobox)->item(0);
+        if ($title && preg_match('/overview$/i',trim($title->textContent))) $title->textContent = get_the_title();
+        foreach ($xp->query('.//*['.$has('wiki-infobox-body').']/p[strong[1]]',$infobox) as $row) {
+            $label = $xp->query('./strong[1]',$row)->item(0);
+            if ($xp->query('./*[1]',$row)->item(0) !== $label || !preg_match('/:\s*$/u',$label->textContent)) continue;
+            $field = $doc->createElement('dl');
+            $field->setAttribute('class','wiki-fact-row');
+            $term = $doc->createElement('dt');
+            $term->appendChild($doc->createTextNode(rtrim($label->textContent,": ")));
+            $field->appendChild($term);
+            $value = $doc->createElement('dd');
+            $row->removeChild($label);
+            while ($row->firstChild) $value->appendChild($row->firstChild);
+            $field->appendChild($value);
+            $row->parentNode->replaceChild($field,$row);
+        }
         $parts['infobox'] = $doc->saveHTML($infobox);
         $infobox->parentNode->removeChild($infobox);
     }

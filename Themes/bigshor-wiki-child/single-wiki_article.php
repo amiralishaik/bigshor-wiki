@@ -17,7 +17,7 @@ $parts = $reader && !post_password_required() ? bsw_reader_parts(apply_filters('
 <div class="wiki-vector-shell">
 <?php if (!empty($parts['contents'])): ?><aside class="wiki-vector-toc" aria-label="Article contents"><?php echo $parts['contents']; ?></aside><?php endif; ?>
 <div class="wiki-vector-paper">
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a> › <a href="<?php echo esc_url(get_post_type_archive_link('wiki_article')); ?>">Articles</a> › <?php $topics = get_the_terms($id,'wiki_topic');
+<nav class="breadcrumbs screen-reader-text" aria-label="Breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a> › <a href="<?php echo esc_url(get_post_type_archive_link('wiki_article')); ?>">Articles</a> › <?php $topics = get_the_terms($id,'wiki_topic');
 if ($topics && !is_wp_error($topics)) {
     usort($topics,static function($a,$b){return $a->count <=> $b->count ?: $a->term_id <=> $b->term_id;});
     $topic_url = get_term_link($topics[0]);
@@ -26,10 +26,11 @@ if ($topics && !is_wp_error($topics)) {
 <h1 id="article-title" tabindex="-1" class="page-title"><?php the_title(); ?></h1>
 <?php if (post_password_required()) { echo get_the_password_form(); echo '</div></div>'; continue; } ?>
 <nav class="wiki-reading-actions" aria-label="Article tools">
-<a href="<?php echo esc_url($url); ?>" <?php if($reader) echo 'aria-current="page"'; ?>>Read</a>
-<a href="<?php echo esc_url(add_query_arg('reader_view','talk',$url)); ?>" <?php if($talk) echo 'aria-current="page"'; ?>>Discussion</a>
-<a href="<?php echo esc_url(add_query_arg('reader_view','history',$url)); ?>" <?php if($history) echo 'aria-current="page"'; ?>>View history</a>
+<a href="<?php echo esc_url($url); ?>" <?php if($reader) echo 'aria-current="page"'; ?>>Article</a>
+<a href="<?php echo esc_url(add_query_arg('reader_view','talk',$url)); ?>" <?php if($talk) echo 'aria-current="page"'; ?>>Talk</a>
+<a class="wiki-read-tab" href="<?php echo esc_url($url); ?>" <?php if($reader) echo 'aria-current="page"'; ?>>Read</a>
 <?php if(current_user_can('edit_post',$id)): ?><a href="<?php echo esc_url(add_query_arg('bsw_edit',$id,$url)); ?>">Edit</a><?php endif; ?>
+<a href="<?php echo esc_url(add_query_arg('reader_view','history',$url)); ?>" <?php if($history) echo 'aria-current="page"'; ?>>View history</a>
 <?php if ($reader && !empty($parts['references'])): ?><a href="#<?php echo esc_attr($parts['references']); ?>">References</a><?php endif; ?>
 <?php if ($reader): ?><details><summary>Tools</summary><div class="wiki-tools-list">
 <a href="#wiki-citation">Cite this page</a><button type="button" data-wiki-copy="<?php echo esc_attr($url); ?>" hidden>Copy article link</button><?php if($rev_id): ?> <a href="<?php echo esc_url(add_query_arg('wiki_revision',$rev_id,$url)); ?>">Revision link</a><?php endif; ?><button type="button" data-bsw-print>Print / Save PDF</button><a href="<?php echo esc_url(add_query_arg('reader_panel','info',$url)); ?>#wiki-page-info" data-reader-panel="wiki-page-info">Page information</a>

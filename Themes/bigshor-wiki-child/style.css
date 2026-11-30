@@ -5,7 +5,7 @@ Description: Premium BIGSHOR brand layer for the BIGSHOR Wiki parent theme.
 Author: BIGSHOR
 Author URI: https://bigshor.com/
 Template: bigshor-wiki-parent
-Version: 23.15.1
+Version: 23.16.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain: bigshor-wiki-child
@@ -1099,3 +1099,34 @@ body.single-wiki_article .mw-header-actions {grid-column:3;grid-row:1;margin:0;g
 body.single-wiki_article .mw-header-inner .mw-search {grid-column:1/-1;grid-row:2;min-width:0;width:100%}
 body.single-wiki_article .mw-header-language {display:none}
 }
+
+.single-wiki_article .wiki-header-menu {display:none}
+@media(min-width:901px){
+body.single-wiki_article nav.mw-primary-navigation {display:none}
+.single-wiki_article .wiki-header-menu {display:block;position:relative}
+.wiki-header-menu summary {list-style:none;cursor:pointer;padding:.5rem;font:1.25rem/1 Arial,sans-serif}
+.wiki-header-menu nav {position:absolute;top:100%;left:0;z-index:40;min-width:12rem;padding:.75rem;background:var(--paper,#fff);box-shadow:0 2px 8px #0003;border:1px solid #a2a9b1}
+.wiki-header-menu .wiki-reader-menu {display:grid;padding:0;margin:0;list-style:none;gap:.55rem}
+}
+.single-wiki_article .wiki-vector-paper>.breadcrumbs.screen-reader-text {width:1px;height:1px;overflow:hidden;position:absolute;clip-path:inset(50%)}
+.single-wiki_article .wiki-reading-actions {justify-content:flex-start}
+.single-wiki_article .wiki-reading-actions>a:nth-child(3) {margin-inline-start:0}
+.single-wiki_article .wiki-reading-actions>.wiki-read-tab:nth-child(3) {margin-inline-start:auto}
+.wiki-vector-toc .wiki-contents-top {display:block;padding-top:.6rem}
+.single-wiki_article .wiki-infobox .wiki-infobox-body dl,.single-wiki_article .wiki-geo-panel dl {display:grid;grid-template-columns:minmax(5rem,40%) minmax(0,1fr);gap:.25rem .5rem;margin:.25rem 0}
+.single-wiki_article .wiki-infobox-body dl dt,.single-wiki_article .wiki-geo-panel dt {font-weight:600}
+.single-wiki_article .wiki-infobox-body dl dd,.single-wiki_article .wiki-geo-panel dd {margin:0;overflow-wrap:anywhere}
+.single-wiki_article .wiki-infobox-body small,.single-wiki_article .wiki-infobox-logo small {font-size:.83em;line-height:1.4}
+.wiki-heading-toggle {display:none}
+@media(max-width:650px){
+.single-wiki_article .wiki-reading-actions>.wiki-read-tab {display:none}
+.single-wiki_article .wiki-reading-actions>a[href*="history"] {margin-inline-start:auto}
+.single-wiki_article .wiki-section-panel[hidden] {display:none}
+.single-wiki_article .wiki-heading-toggle {display:inline-grid;place-items:center;min-height:44px;width:34px;margin-inline-end:.3rem;color:inherit;font:inherit;border:0;background:transparent;vertical-align:middle}
+.wiki-heading-toggle::after {content:"";width:.34em;height:.34em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+.wiki-heading-toggle[aria-expanded=true]::after {transform:rotate(45deg)}
+.single-wiki_article .bsw45-sections h2:has(.wiki-heading-toggle[aria-expanded=false])+.wiki-section-menu {display:none}
+}
+@media print {.wiki-heading-toggle,.wiki-header-menu {display:none!important}.wiki-section-panel[hidden] {display:block!important}}
+.single-wiki_article .wiki-reading-actions details:not([open])>.wiki-tools-list {display:none}
+.single-wiki_article .wiki-reading-actions details[open]>.wiki-tools-list {position:absolute;inset-inline-end:0;top:100%;z-index:12;min-width:11rem;max-width:85vw;background:var(--paper,#fff);box-shadow:0 3px 10px #0002}
