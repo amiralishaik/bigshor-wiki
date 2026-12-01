@@ -2,7 +2,7 @@
 if (!defined('ABSPATH')) exit;
 
 /** BIGSHOR Wiki stable parent theme. Persistent content types and platform engine live here. */
-if (!defined('BSW_VERSION')) define('BSW_VERSION', '23.5.0');
+if (!defined('BSW_VERSION')) define('BSW_VERSION', '23.8.0');
 if (!defined('BSW_THEME_DIR')) define('BSW_THEME_DIR', get_template_directory());
 if (!defined('BSW_THEME_URL')) define('BSW_THEME_URL', get_template_directory_uri());
 
@@ -318,4 +318,21 @@ add_filter('wp_sitemaps_posts_query_args', function($args, $post_type) {
 $bsw_performance_module = get_template_directory() . '/inc/performance-optimizations.php';
 if (is_readable($bsw_performance_module)) {
     require_once $bsw_performance_module;
+}
+
+
+function bsw_reader_navigation() {
+    $destinations = array(
+        array('Home', '/', is_front_page()),
+        array('All articles', '/wiki/', is_post_type_archive('wiki_article') || is_singular('wiki_article')),
+        array('Browse topics', '/browse-topics/', is_page('browse-topics') || is_tax('wiki_topic')),
+        array('People & organisations', '/knowledge-entities/', is_post_type_archive('bsw_knowledge_entity') || is_singular('bsw_knowledge_entity') || is_page('knowledge-entities')),
+        array('Community', '/community-portal/', is_page('community-portal')),
+    );
+    echo '<ul class="mw-primary-menu wiki-reader-menu">';
+    foreach ($destinations as $destination) {
+        list($label, $path, $active) = $destination;
+        printf('<li><a href="%s"%s>%s</a></li>', esc_url(home_url($path)), $active ? ' aria-current="location"' : '', esc_html($label));
+    }
+    echo '</ul>';
 }

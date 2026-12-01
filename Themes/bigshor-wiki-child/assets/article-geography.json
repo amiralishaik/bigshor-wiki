@@ -1,0 +1,150 @@
+{
+  "cities": {
+    "mysore": [
+      12.31,
+      76.66,
+      37.86,
+      74.83
+    ],
+    "bengaluru": [
+      12.97,
+      77.56,
+      39.9,
+      73.05
+    ],
+    "mumbai": [
+      19.07,
+      72.88,
+      29.26,
+      56.57
+    ],
+    "new-delhi": [
+      28.6,
+      77.2,
+      39.09,
+      30.81
+    ],
+    "chennai": [
+      13.09,
+      80.28,
+      46.09,
+      72.72
+    ],
+    "hyderabad": [
+      17.4,
+      78.48,
+      42.0,
+      61.08
+    ],
+    "kolkata": [
+      22.57,
+      88.37,
+      64.48,
+      47.11
+    ],
+    "pune": [
+      18.52,
+      73.85,
+      31.48,
+      58.06
+    ],
+    "ahmedabad": [
+      23.03,
+      72.58,
+      28.59,
+      45.86
+    ],
+    "jaipur": [
+      26.92,
+      75.81,
+      35.93,
+      35.34
+    ],
+    "kochi": [
+      10.02,
+      76.22,
+      36.87,
+      81.04
+    ],
+    "thiruvananthapuram": [
+      8.52,
+      76.93,
+      38.47,
+      85.09
+    ],
+    "bhubaneswar": [
+      20.27,
+      85.83,
+      58.69,
+      53.32
+    ],
+    "guwahati": [
+      26.16,
+      91.77,
+      72.2,
+      37.4
+    ],
+    "lucknow": [
+      26.86,
+      80.91,
+      47.53,
+      35.52
+    ],
+    "chandigarh": [
+      30.72,
+      76.78,
+      38.13,
+      25.08
+    ],
+    "indore": [
+      22.72,
+      75.86,
+      36.05,
+      46.71
+    ],
+    "surat": [
+      21.2,
+      72.84,
+      29.18,
+      50.81
+    ],
+    "visakhapatnam": [
+      17.68,
+      83.22,
+      52.77,
+      60.32
+    ],
+    "coimbatore": [
+      11.0,
+      76.95,
+      38.52,
+      78.37
+    ]
+  },
+  "states": {
+    "andhra-pradesh": "Amaravati",
+    "arunachal-pradesh": "Itanagar",
+    "assam": "Dispur",
+    "bihar": "Patna",
+    "chhattisgarh": "Raipur",
+    "goa": "Panaji",
+    "gujarat": "Gandhinagar",
+    "haryana": "Chandigarh",
+    "himachal-pradesh": "Shimla",
+    "jharkhand": "Ranchi",
+    "karnataka": "Bengaluru",
+    "kerala": "Thiruvananthapuram",
+    "madhya-pradesh": "Bhopal",
+    "maharashtra": "Mumbai",
+    "manipur": "Imphal",
+    "meghalaya": "Shillong",
+    "mizoram": "Aizawl",
+    "nagaland": "Kohima",
+    "odisha": "Bhubaneswar",
+    "punjab": "Chandigarh",
+    "rajasthan": "Jaipur",
+    "sikkim": "Gangtok",
+    "tamil-nadu": "Chennai",
+    "telangana": "Hyderabad"
+  }
+}
