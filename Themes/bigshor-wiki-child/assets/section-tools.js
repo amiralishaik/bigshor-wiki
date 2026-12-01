@@ -241,3 +241,97 @@ document.addEventListener('keydown', event => {
         catch {window.prompt('Copy article link',url);}
     });
 })();
+
+(() => {
+    const root = document.querySelector('.bsw45-sections');
+    if (!root) return;
+    const phone = matchMedia('(max-width:650px)');
+    const groups = [];
+    function reveal(hash) {
+        let target;
+        try {target = document.getElementById(decodeURIComponent(hash.slice(1)));} catch {return;}
+        for (const group of groups) {
+            if (group.heading === target || group.panel.contains(target)) group.open(true);
+        }
+    }
+    function layout() {
+        if (!phone.matches) {
+            for (const {heading,button,panel,edit} of groups.splice(0)) {
+                edit?.remove();
+                button.replaceWith(...button.childNodes);
+                panel.replaceWith(...panel.childNodes);
+                heading.classList.remove('wiki-fold-heading');
+            }
+            return;
+        }
+        if (groups.length) return;
+        for (const heading of root.querySelectorAll(':scope > h2')) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            const panel = document.createElement('div');
+            panel.className = 'wiki-fold-panel';
+            panel.id = 'wiki-fold-' + groups.length;
+            button.setAttribute('aria-controls',panel.id);
+            button.append(...heading.childNodes);
+            heading.classList.add('wiki-fold-heading');
+            heading.append(button);
+            heading.after(panel);
+            while (panel.nextSibling && panel.nextSibling.nodeName !== 'H2') panel.append(panel.nextSibling);
+            const originalEdit = panel.querySelector(':scope > .wiki-section-menu a[data-correction-section]');
+            const edit = originalEdit?.cloneNode(false);
+            if (edit) {
+                edit.className = 'wiki-fold-edit';
+                edit.setAttribute('aria-label','Suggest a correction to '+button.textContent.trim());
+                edit.textContent = '✎';
+                heading.append(edit);
+            }
+            const open = value => {
+                panel.hidden = !value;
+                if (edit) edit.hidden = !value;
+                button.setAttribute('aria-expanded',String(value));
+            };
+            button.addEventListener('click',()=>open(panel.hidden));
+            open(false);
+            groups.push({heading,button,panel,edit,open});
+        }
+        reveal(location.hash);
+    }
+    layout();
+    phone.addEventListener('change',layout);
+    window.addEventListener('hashchange',()=>reveal(location.hash));
+    document.addEventListener('click',e=>{
+        const link=e.target.closest('a[href^="#"]');
+        if(link) reveal(link.hash);
+    },true);
+})();
+
+document.querySelector('[data-drawer-settings]')?.addEventListener('click',()=>{
+    document.querySelector('.wiki-close-menu').click();
+    const panel = document.getElementById('mw-appearance-panel');
+    if(panel.hidden) document.querySelector('.mw-appearance-toggle').click();
+    panel.querySelector('button')?.focus();
+});
+document.querySelector('[data-wiki-nearby]')?.addEventListener('click',async event=>{
+    const block = event.currentTarget.parentElement;
+    const status = block.querySelector('[role=status]');
+    const list = block.querySelector('ul');
+    try {
+        const response = await fetch(list.dataset.citiesSrc);
+        if(!response.ok) throw Error();
+        const cities = Object.entries((await response.json()).cities);
+        const render = entries => list.replaceChildren(...entries.map(([slug])=>{
+            const li=document.createElement('li'),a=document.createElement('a');
+            a.href=list.dataset.wikiBase+encodeURIComponent(slug)+'/';
+            a.textContent=slug.split('-').map(word=>word[0].toUpperCase()+word.slice(1)).join(' ');
+            li.append(a);return li;
+        }));
+        render(cities);
+        status.textContent='City articles';
+        if(navigator.geolocation) navigator.geolocation.getCurrentPosition(({coords})=>{
+            const rad = Math.PI/180;
+            const distance = ([lat,lon])=>Math.sin((lat-coords.latitude)*rad/2)**2+Math.cos(coords.latitude*rad)*Math.cos(lat*rad)*Math.sin((lon-coords.longitude)*rad/2)**2;
+            render(cities.sort((a,b)=>distance(a[1])-distance(b[1])).slice(0,5));
+            status.textContent='Closest city articles';
+        },()=>{status.textContent='Location unavailable. Browse city articles below.';},{timeout:8000});
+    } catch {status.textContent='City articles could not be loaded.';}
+});

@@ -105,6 +105,12 @@ function bsw_reader_parts($rendered) {
     foreach ($xp->query('.//h2[@id] | .//h3[@id]',$root) as $heading) {
         if (preg_match('/^(references|sources|references and sources)$/iu',trim($heading->textContent," ¶\t\n\r"))) {
             $parts['references'] = $heading->getAttribute('id');
+            for ($node = $heading->nextSibling; $node; $node = $node->nextSibling) {
+                if ($node->nodeName === 'h2') break;
+                if (in_array($node->nodeName,array('ol','ul'),true) && $node->getElementsByTagName('li')->length >= 4) {
+                    $node->setAttribute('class',trim($node->getAttribute('class').' wiki-desktop-references'));
+                }
+            }
             break;
         }
     }

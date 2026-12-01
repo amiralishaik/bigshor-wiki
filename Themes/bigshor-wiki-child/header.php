@@ -12,13 +12,13 @@ if ( ! function_exists('has_site_icon') || ! has_site_icon() ) {
 ?>
 <?php wp_head(); ?>
 </head>
-<body <?php body_class(); ?>>
+<body <?php body_class('wiki-universal'); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#main-content"><?php esc_html_e('Skip to content', 'bigshor-wiki'); ?></a>
 <?php $bs = bsw_theme_get_settings(); ?>
 <header class="mw-header">
   <div class="mw-header-inner">
-    <?php if (is_singular('wiki_article')): ?><details class="wiki-header-menu"><summary aria-label="Main menu">☰</summary><nav aria-label="Main menu"><?php bsw_discovery_navigation(); ?></nav></details><?php endif; ?>
+    <details class="wiki-header-menu"><summary aria-label="Main menu">☰</summary><nav aria-label="Main menu"><?php bsw_discovery_navigation(); ?></nav></details>
     <button class="mw-sidebar-toggle" type="button" aria-expanded="false" aria-controls="mw-sidebar"><span aria-hidden="true">☰</span> <span>Main menu</span></button>
     <a class="mw-brand" href="<?php echo esc_url(home_url('/')); ?>" aria-label="<?php echo esc_attr($bs['brand_name']); ?> home">
       <picture class="mw-brand-mark">
@@ -28,15 +28,13 @@ if ( ! function_exists('has_site_icon') || ! has_site_icon() ) {
       </picture>
       <span><strong><?php echo esc_html($bs['brand_name']); ?></strong><small>THE FREE KNOWLEDGE ENCYCLOPEDIA</small></span>
     </a>
-    <?php if (!is_front_page()) : ?><div class="mw-search"><?php get_search_form(); ?></div><?php endif; ?>
-    <?php if (is_singular('wiki_article')) : ?>
+    <div class="mw-search"><?php get_search_form(); ?></div>
     <div class="wiki-phone-header">
       <details><summary aria-label="Search BIGSHOR Wiki" title="Search"><?php echo bsw_reader_symbol('search'); ?></summary>
         <form action="<?php echo esc_url(home_url('/')); ?>" role="search"><input type="search" name="s" aria-label="Search articles" placeholder="Search BIGSHOR Wiki"><button>Search</button></form>
       </details>
       <details><summary aria-label="Account menu" title="Account"><?php echo bsw_reader_symbol('admin-users'); ?>⌄</summary><div><?php get_template_part('account-links'); ?><button type="button" data-phone-appearance>Reading appearance</button><details><summary>Saved articles</summary><div data-saved-list></div></details></div></details>
     </div>
-    <?php endif; ?>
     <div class="mw-header-actions">
       <a class="mw-header-language" href="<?php echo esc_url(home_url('/wiki-languages/')); ?>" aria-label="Browse languages">Languages</a>
       <button class="mw-appearance-toggle" aria-label="Reading appearance" type="button" aria-expanded="false" aria-controls="mw-appearance-panel">
@@ -77,9 +75,16 @@ if ( ! function_exists('has_site_icon') || ! has_site_icon() ) {
 <div class="mw-site-layout">
   <aside id="mw-sidebar" class="mw-sidebar" aria-label="Main navigation">
     <button class="wiki-close-menu" type="button">Close menu</button>
-    <?php if (is_singular('wiki_article')) : ?>
-    <div class="mw-sidebar-section wiki-mobile-account"><h2>Account</h2><?php get_template_part('account-links'); ?></div>
-    <?php endif; ?>
+    <div class="wiki-drawer-links">
+      <a href="<?php echo esc_url(home_url('/')); ?>"><?php echo bsw_reader_symbol('home'); ?> Main Page</a>
+      <a href="<?php echo esc_url(home_url('/random-article/')); ?>"><?php echo bsw_reader_symbol('random'); ?> Random</a>
+      <details><summary><?php echo bsw_reader_symbol('pin'); ?> Nearby</summary>
+        <button type="button" data-wiki-nearby>Find nearby city articles</button><p role="status" data-nearby-status></p>
+        <ul data-cities-src="<?php echo esc_url(get_stylesheet_directory_uri().'/assets/article-geography.json'); ?>" data-wiki-base="<?php echo esc_url(home_url('/wiki/')); ?>"></ul>
+      </details>
+    </div>
+    <div class="mw-sidebar-section wiki-mobile-account"><?php get_template_part('account-links'); ?></div>
+    <div class="wiki-drawer-links"><button type="button" data-drawer-settings><?php echo bsw_reader_symbol('settings'); ?> Settings</button></div>
     <div class="mw-sidebar-section"><h2>Navigation</h2><?php bsw_discovery_navigation(); ?></div>
     <div class="mw-sidebar-section"><h2>Participation</h2><ul>
       <li><a href="<?php echo esc_url(home_url('/contributor-guide/')); ?>">Contribute</a></li>
@@ -87,6 +92,11 @@ if ( ! function_exists('has_site_icon') || ! has_site_icon() ) {
       <li><a href="<?php echo esc_url(home_url('/help-center/')); ?>">Help</a></li>
       <?php if (is_singular('wiki_article')): ?><li><a href="<?php echo esc_url(home_url('/wiki-languages/')); ?>">Languages</a></li><?php endif; ?>
     </ul></div>
+    <div class="wiki-drawer-foot">
+      <?php $donate=get_page_by_path('donate'); if ($donate && $donate->post_status==='publish'): ?><a href="<?php echo esc_url(get_permalink($donate)); ?>">Donate now</a><?php endif; ?>
+      <a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>">Privacy</a>
+      <a href="<?php echo esc_url(home_url('/terms/')); ?>">Terms of use</a>
+    </div>
   </aside>
   <div class="mw-main-column">
     <?php if (!is_singular('wiki_article') && !is_front_page() && !is_post_type_archive(array('wiki_article','bsw_knowledge_entity'))) : ?>

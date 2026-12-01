@@ -26,13 +26,16 @@ add_action('pre_get_posts', static function ($query) {
 },30);
 
 add_action('wp_enqueue_scripts',static function () {
-    if (!is_singular('wiki_article')) return;
-    wp_enqueue_script('bsw-section-tools',get_stylesheet_directory_uri().'/assets/section-tools.js',array(),'23.18.0',true);
+    wp_enqueue_script('bsw-section-tools',get_stylesheet_directory_uri().'/assets/section-tools.js',array(),'23.19.0',true);
 });
 
 // Fixed reader interface symbols, independent of icon fonts and remote assets.
 function bsw_reader_symbol($name) {
     $paths = array(
+        'home' => '<path d="m2 11 10-9 10 9M5 9v12h5v-7h4v7h5V9"/>',
+        'random' => '<rect x="3" y="3" width="18" height="18"/><path d="M7 7h1m8 0h1m-6 5h1m-5 5h1m8 0h1"/>',
+        'pin' => '<path d="M20 9c0 5-8 13-8 13S4 14 4 9a8 8 0 1 1 16 0z"/><circle cx="12" cy="9" r="2"/>',
+        'settings' => '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',
         'search' => '<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>',
         'admin-users' => '<circle cx="12" cy="7" r="3.5"/><path d="M4 21v-2a8 6 0 0 1 16 0v2z"/>',
         'translation' => '<path d="M2 5h12M8 2v3m3 0c-1 6-4 9-9 12m2-9c2 3 4 5 8 7m1 6 4-11 5 11m-7-4h5"/>',
